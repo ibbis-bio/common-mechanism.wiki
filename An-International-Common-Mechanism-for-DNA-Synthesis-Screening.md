@@ -1,0 +1,1 @@
+The CommonMechanism is designed for screening DNA for regulated pathogens that pose a significant biorisk. In order to run this pipeline, please first see [Installation](https://github.com/DNA-Screening/CommonMechanism/wiki/Recommended-Installation) and [Required Data](https://github.com/DNA-Screening/CommonMechanism/wiki/Required-Data) for setup. 
