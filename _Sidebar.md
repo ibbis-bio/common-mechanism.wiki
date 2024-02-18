@@ -9,4 +9,4 @@
 [recinstall]:https://github.com/DNA-Screening/CommonMechanism/wiki/Recommended-Installation
 [awsinstall]:https://github.com/DNA-Screening/CommonMechanism/wiki/Installation-with-Amazon-AWS
 [data]:https://github.com/DNA-Screening/CommonMechanism/wiki/Required-Data
-[running]:
+[running]:https://github.com/DNA-Screening/CommonMechanism/wiki/
