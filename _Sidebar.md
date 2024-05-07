@@ -1,12 +1,10 @@
 # Common Mechanism
-* [Overview][home]
-* [Installation (recommended)][recinstall]
-* [Installation with AWS][awsinstall] 
-* [Required Data][data]
-* [Running the CommonMechanism][running]
+* [Home][home]
+* [Install Guide][install]
+* [Tutorial][tutorial]
+* [Troubleshooting][troubleshooting]
 
 [home]: https://github.com/DNA-Screening/CommonMechanism/wiki
-[recinstall]:https://github.com/DNA-Screening/CommonMechanism/wiki/Recommended-Installation
-[awsinstall]:https://github.com/DNA-Screening/CommonMechanism/wiki/Installation-with-Amazon-AWS
-[data]:https://github.com/DNA-Screening/CommonMechanism/wiki/Required-Data
-[running]:https://github.com/DNA-Screening/CommonMechanism/wiki/
+[install]:https://github.com/DNA-Screening/CommonMechanism/wiki/install
+[tutorial]::https://github.com/DNA-Screening/CommonMechanism/wiki/tutorial
+[troubleshooting]:https://github.com/DNA-Screening/CommonMechanism/wiki/troubleshooting
