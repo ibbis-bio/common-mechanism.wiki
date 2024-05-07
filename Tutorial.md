@@ -2,6 +2,8 @@ The common-mechanism repo contains some example FASTA queries pulled from the iG
 
 ## Example data
 
+See common-mechanism/example-data/README.md for more information on the queries.
+
 * `common-mechanism/example-data/test_igem_queries.fasta`: a multifasta with all the test sequences
 * `common-mechanism/example-data/test_igem_queries/BBa_*`: individual FASTA files for each record in `test_igem_queries.fasta`
 
