@@ -9,7 +9,7 @@ It is likely that you have a very old version of BLAST or DIAMOND installed. Thi
 
 This can be solved by running the following commands in order (which is part of [Bioconda setup](https://bioconda.github.io/#usage)):
 
-conda config --add channels defaults
-conda config --add channels bioconda
-conda config --add channels conda-forge
+    conda config --add channels defaults
+    conda config --add channels bioconda
+    conda config --add channels conda-forge
 conda config --set channel_priority strict
