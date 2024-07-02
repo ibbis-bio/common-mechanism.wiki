@@ -32,7 +32,7 @@ From here, you should have an interactive version of the package installed via (
 We recommend checking out the most recent [release](https://github.com/ibbis-screening/common-mechanism/releases) of `commec`, which can be done by specifying the tagged version:
 
 ```
-    git checkout tags/v0.1.0
+    git checkout tags/v0.1.2
 ```
 
 # Databases
