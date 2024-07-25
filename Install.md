@@ -1,6 +1,6 @@
 # System Requirements
 - **Operating system**: `commec` has only been extensively tested on linux systems.
-- **Disk space**: depends on use case. Note that additional space will be required to store the output of SeqScreen runs.
+- **Disk space**: depends on use case. Note that additional space will be required to store the output of runs.
   - –fast mode: 2 GB custom databases
   - full search: \~275 - 650 GB, depending on protein/nt databases used
 - **RAM**: while most jobs run with 20GB RAM or less, unless running in \`--fast\` mode it is best to allow 100GB for RAM-intensive queries. 8 or more threads are also recommended to improve protein homology search speed.
