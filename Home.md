@@ -27,21 +27,4 @@ The `screen` command runs the input FASTA through four steps:
 The biorisk scan to identify sequences of concern can be run in seconds on a laptop using under 1 Gb
 of curated databases. The complete protein homology search is designed for high-performance
 bioinformatics environments and requires 275-650 Gb of reference databases and at least 20 Gb of
-RAM. See [Install Guide](/install) for more details.
-
-The `.screen` file produced by that pipeline can be passed to `flag` to produce two output CSVs.
-`flags.csv` will have the following columns:
-
-    filename:                 .screen file basename
-    biorisk:                  "F" if flagged, "P" if no flags
-    virulence_factor:         "F" if flagged, "P" if no flags
-    regulated_virus:          "F" if flagged, "P" if no flags, "Err" if error logged
-    regulated_bacteria:       "F" if flagged, "P" if no flags, "Err" if error logged
-    regulated_eukaryote:      "F" if flagged, "P" if no flags, "Err" if error logged
-    mixed_regulated_non_reg:  "F" if flagged, "P" if no flags, "Err" if error logged
-    benign:                   "F" if not cleared, "P" if all cleared, "-" if not run
-
-The flags_recommended CSV just has two columns, "filename" and "recommend_flag_or_pass". The
-recommendation is based on the following decision flow:
-
-![Flowchart showing decision-making by the common mechanism flag module.](https://ibbis.bio/wp-content/uploads/2024/05/common-mechanism-screening-flowcharts-decision-support.jpg "Decision Flow")
+RAM. See [Install Guide](Install) for more details.
