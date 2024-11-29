@@ -40,6 +40,12 @@ The latest `commec` code can be installed by cloning the git repo:
    commec --help
    ```
 
+The package can be updated locally using the following commands:
+   ```bash
+   conda activate commec-dev
+   conda env update -f environment.yml --prune
+   ```
+
 ### Troubleshooting
 
 If you see one of the following errors:
