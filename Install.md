@@ -18,12 +18,12 @@ conda install commec
 commec setup
 ```
 
-You should then create a config YAML file pointing to your databases (you can add any other parameters you will want by default). We recommend running with 4 threads:
+You should then create a config YAML file pointing to your databases. We recommend running with 4 threads:
 
 ```bash
 cat <<EOF > config.yaml
 base_paths:
-  default: /mnt/data/home/ec2-user/cm-dbs/
+  default: /PATH/TO/YOUR/DATABASES/DIR/
 threads: 4
 EOF
 ```
