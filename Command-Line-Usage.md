@@ -1,4 +1,4 @@
-This guide provides instructions on how to use `commec` for DNA sequence screening. `commec` provides three main subcommands:
+This guide provides instructions on how to use `commec` for DNA sequence screening. `commec` provides four subcommands:
 
 ```bash
 # Run screening on a FASTA file
@@ -9,28 +9,55 @@ commec flag /path/to/directory/with/screen/files
 
 # Split a multi-record FASTA file into individual files, one for each record
 commec split input.fasta
+
+# Interactively download databases needed for screening
+commec setup
 ```
 
 ## screen
 
-To screen a FASTA file, run:
+The `screen` command runs a sequence through the following screening steps:
 
+1. **Biorisk search**: Fast HMM-based scan against curated sequence profiles
+2. **Taxonomy Search**: look for best matches to regulated pathogens using a two-step process:
+   * **Protein scan**: BLASTX/DIAMOND search against NCBI nr
+   *  **Nucleotide scan**: BLASTN search against NCBI nt (optional)
+3. **Benign search**: Clear earlier flags based on matches to house-keeping or benign sequences
+
+
+### Examples
 ```bash
-commec screen -d ~/path/to/databases input.fasta
+# Fast mode screening
+commec screen -d ~/databases --fast input.fasta
+
+# Multi-threaded full analysis with DIAMOND
+commec screen -d ~/databases -t 8 -p diamond input.fasta
+
+# Custom output location, skip nucleotide search
+commec screen -d ~/databases -o results/my-screen -n input.fasta
 ```
-`screen` has two required arguments:
-- input FASTA file: Path to FASTA file to screen
-- `-d`, `--databases`: Path to the directory containing the required databases
 
-Optional arguments:
-- `-o`, `--output`: Output prefix (default: input filename)
-- `-t`, `--threads`: Number of threads to use (default: 1)
-- `-p`, `--protein-search-tool`: Tool for homology search (choices: "blastx", "diamond", default: "blastx")
+### Command Line Arguments
 
-Flags:
-- `-f`, `--fast`: Run in fast mode (skip homology search)
-- `-n`, `--skip-nt`: Skip nucleotide search if no protein hits are found
-- `-c`, `--cleanup`: Delete intermediate files after screening
+| Argument  | Type | Description |
+| ------------- | ------------- | ------------- |
+| fasta_file  | Required | FASTA file to screen. Should only contain a single query  |
+| -d DATABASE_DIR, --databases DATABASE_DIR | Required (unless -y specified)  | Path to directory containing reference databases (e.g. taxonomy, protein, HMM)  |
+| -y CONFIG_YAML, --config CONFIG_YAML  | Required (unless -d specified) | Configuration for screen run in YAML format, including custom database paths  |
+| **Screen  run logic options** |
+| -f, --fast   | Optional flag | Run in fast mode and skip taxonomy homology search |
+| -p {blastx,diamond}, --protein-search-tool {blastx,diamond} | Optional | Tool for protein homology search to identify regulated pathogens (default blastx) |
+| -n, --skip-nt  | Optional flag | Skip nucleotide search (regulated pathogens will only be identified based on protein hits) |
+| **Parallelisation options** |
+| -t THREADS, --threads THREADS | Optional | Maximum number of CPU threads to use. Passed to search tools. |
+|  -j DIAMOND_JOBS, --diamond-jobs DIAMOND_JOBS | Optional, diamond-only | Number of runs to do in parallel on split Diamond databases. To increase speed, DIAMOND databases have been split into several parts. |
+| **Output options** |
+| -v, --verbose  | Optional flag | Output verbose (i.e. DEBUG-level) logs |
+| -o OUTPUT_PREFIX, --output OUTPUT_PREFIX | Optional |Prefix for output files. Can be a string (interpreted as output basename) or a directory (files will be output there, names determined from input FASTA) |
+| -c, --cleanup  | Optional flag |Delete intermediate output files for run |
+| -F, --force  | Optional flag |Overwrite any pre-existing output for run (cannot be used with --resume) |
+| -R, --resume  | Optional flag |Re-use any pre-existing output run (cannot be used with --force) |
+
 
 ## flag
 
