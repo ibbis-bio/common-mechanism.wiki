@@ -25,10 +25,10 @@ The tool provides four subcommands:
 
 The `commec screen` command runs a sequence through the following screening steps:
 
-1. **Biorisk search **: Fast HMM-based scan against curated sequence profiles
+1. **Biorisk search**: Fast HMM-based scan against curated sequence profiles
 2. **Taxonomy Search**: look for best matches to regulated pathogens using a two-step process:
-    * **Protein scan**: BLASTX/DIAMOND search against NCBI nr
-    *  **Nucleotide scan**: BLASTN search against NCBI nt (optional)
+   * **Protein scan**: BLASTX/DIAMOND search against NCBI nr
+   *  **Nucleotide scan**: BLASTN search against NCBI nt (optional)
 3. **Benign search**: Clear earlier flags based on matches to house-keeping or benign sequences
 
 With `--fast` mode, the biorisk scan to identify sequences of concern can be run in seconds on a laptop using under 1 Gb of curated databases. This can be used to add resilience to existing screening pipelines. Comprehensive screening of all regulated pathogens requires the taxonomy search, and expected to be run in a high-performance bioinformatics computing environment, requiring 275-650 Gb of reference databases and at least 20 Gb of RAM. See [Install Guide](Install) for more details.
