@@ -81,8 +81,7 @@ If using a Windows system, you will need to run commec through a Docker [biocont
 Then, in the command prompt (via terminal or Docker Desktop) run:
 ```bash
 docker pull quay.io/biocontainers/commec:0.3.2--pyhdfd78af_1
-docker run quay.io/biocontainers/commec:0.3.2--pyhdfd78af_1
-commec -help
+docker run quay.io/biocontainers/commec:0.3.2--pyhdfd78af_1 commec -help
 ```
 To run commec with Docker, you will need to set up your databases and then mount them. So, for example, if you’ve downloaded the databases for –fast mode and placed them and the FASTA you wanted to screen in the folder “Documents\Commec”, you will run:
 ```bash
@@ -92,10 +91,16 @@ You can have databases (and FASTA files) in multiple locations, you’ll just ne
 ```bash
 docker run -it -v "your\path\to\folder:/mnt/files" -v "your\other\path\to\folder:/mnt/files2" quay.io/biocontainers/commec:0.3.2--pyhdfd78af_1
 ```
-Within the container, you should then be able to write a command like:
+Within the container (if using Docker Desktop), you should then be able to write a command like:
 ```
 commec screen -d /mnt/files/databases/ /mnt/files/sequence.fasta --fast
 ```
+
+You can also concatenate these commands if running from a command line:
+```
+docker run -it -v "Documents\Commec:/mnt/files" quay.io/biocontainers/commec:0.3.2--pyhdfd78af_1 commec screen -d /mnt/files/databases/ /mnt/files/sequence.fasta --fast
+```
+
 You can also write a dockerfile to directly pull the databases needed from (thanks to [mcrone for the suggestion](https://github.com/ibbis-bio/common-mechanism/issues/28)):
 ```
 FROM quay.io/biocontainers/commec:0.3.2--pyhdfd78af_1
