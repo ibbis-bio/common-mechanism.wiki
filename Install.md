@@ -1,50 +1,131 @@
 This guide will walk you through the process of installing `commec` and its dependencies.
 
+## Quick Start
+For most users, this is the fastest way to get started:
+
+```bash
+# Set up conda channels
+conda config --add channels bioconda
+conda config --add channels conda-forge
+conda config --set channel_priority strict
+
+# Create an environment and install commec
+conda create -n commec-env commec
+conda activate commec-env
+conda install commec
+
+# Download core databases using commec setup (~2GB)
+commec setup
+```
+
+You should then create a config YAML file pointing to your databases (you can add any other parameters you will want by default). We recommend running with 4 threads:
+
+```bash
+cat <<EOF > config.yaml
+base_paths:
+  default: /mnt/data/home/ec2-user/cm-dbs/
+threads: 4
+EOF
+```
+
+Within your conda environment, you can now run fast mode screening on an input FASTA of your choice with:
+
+```bash
+commec screen --fast input.fasta -y config.yaml
+```
+
 ## System Requirements
-- **Operating system**: `commec` has only been extensively tested on Linux systems.
-- **Software**: Python >=3.1 and Conda (we recommend either [Miniconda](https://docs.conda.io/en/latest/miniconda.html) or [Miniforge](https://github.com/conda-forge/miniforge))
+- **Operating system**: `commec` has only been extensively tested on Linux systems; it can also be run through a Docker biocontainer
+- **Software**: Python >=3.10 and Conda (we recommend either [Miniconda](https://docs.conda.io/en/latest/miniconda.html) or [Miniforge](https://github.com/conda-forge/miniforge))
 - **Disk space**: depends on use case. Note that additional space will be required to store the output of runs.
   - –fast mode: 2 GB custom databases
   - full search: \~275 - 650 GB, depending on protein/nt databases used
-- **RAM**: while most jobs run with 20GB RAM or less, unless running in `--fast` mode it is best to allow 100GB for RAM-intensive queries. 8 or more threads are also recommended to improve protein homology search speed.
+- **RAM**: while most jobs run with 20GB RAM or less, unless running in `--fast` mode it is best to allow 100GB for RAM-intensive queries.
+- **CPU**: at least 4 threads recommended to improve protein homology search speed.
 
-## Installation Steps
+## Installation Methods
 
 The `commec` package has both Python and command-line dependencies, as the pipeline makes use of bioinformatics tools such as `BLAST` and `hmmer`.
 
 As such, we recommend creating a `conda` environment and installing the package into it. You will need to install conda, then make sure [your channels, including bioconda and conda-forge, are configured correctly](http://bioconda.github.io/).
 
-### Install from bioconda
+### Install from Bioconda (recommended)
+We recommend installing `commec` as a [bioconda package](https://anaconda.org/bioconda/commec/). First, follow the [bioconda setup instructions](https://bioconda.github.io/). Then run:
 
-Check back soon ― we expect to have a `bioconda` package available by mid-May!
+```bash
+# Configure channels
+conda config --add channels bioconda
+conda config --add channels conda-forge
+conda config --set channel_priority strict
+
+# Create new environment
+conda create -n commec-env commec
+
+# Activate and install
+conda activate commec-env
+conda install commec
+
+# Verify installation
+commec --help
+```
+
+To update the bioconda install, run:
+```bash
+conda activate commec-env
+conda update commec
+```
+
+### Install using Docker Biocontainer
+If using a Windows system, you will need to run commec through a Docker [biocontainer](https://biocontainers-edu.readthedocs.io/en/latest/what_is_biocontainers.html). First, you will need to ensure docker is set up on your system.
+
+Then, in the command prompt (via terminal or Docker Desktop) run:
+```bash
+docker pull quay.io/biocontainers/commec
+docker run biocontainers/commec:0.3.2 
+commec -help
+```
+To run commec with Docker, you will need to set up your databases and then mount them. So, for example, if you’ve downloaded the databases for –fast mode and placed them and the FASTA you wanted to screen in the folder “Documents\Commec”, you will run:
+```bash
+docker run -it -v "Documents\Commec:/mnt/files" biocontainers/commec:0.3.2
+```
+You can have databases (and FASTA files) in multiple locations, you’ll just need to mount the locations separately:
+```bash
+docker run -it -v "your\path\to\folder:/mnt/files" -v "your\other\path\to\folder:/mnt/files2" quay.io/biocontainers/commec:0.3.1--pyhdfd78af_0
+```
+Within the container, you should then be able to write a command like:
+```
+commec screen -d /mnt/files/databases/ /mnt/files/sequence.fasta --fast
+```
+You can also write a dockerfile to directly pull the databases needed from (thanks to [mcrone for the suggestion](https://github.com/ibbis-bio/common-mechanism/issues/28)):
+```
+FROM quay.io/biocontainers/commec:0.3.1--pyhdfd78af_0
+
+RUN wget -O commec-dbs.zip https://f005.backblazeb2.com/file/common-mechanism-dbs/common-mechanism-dbs.zip \
+&& unzip 'commec-dbs.zip' -d /commec-dbs && rm \
+commec-dbs.zip || true
+```
+
 
 ### Install from source
 
-The latest `commec` code can be installed by cloning the git repo:
+You can install from source, which may be useful for development. The `main` branch should contain release-ready code, while feature development should begin from the `develop` branch.
 
-1. Clone the repository and check out the most recent [release](https://github.com/ibbis-screening/common-mechanism/releases) which can be done by specifying the tagged version:
-   ```bash
-   git clone https://github.com/ibbis-screening/common-mechanism.git
-   git checkout tags/v0.1.2
-   cd common-mechanism
-   ```
+```bash
+# Clone repository
+git clone https://github.com/ibbis-screening/common-mechanism.git
+cd common-mechanism
 
-2. Create and activate the Conda environment:
-   ```bash
-   conda env create -f environment.yml
-   conda activate commec-dev
-   ```
+# Create conda environment from environment.yaml
+conda env create -f environment.yaml
+conda activate commec-dev
+```
 
-3. Verify the installation:
-   ```bash
-   commec --help
-   ```
-
-The package can be updated locally using the following commands:
-   ```bash
-   conda activate commec-dev
-   conda env update -f environment.yml --prune
-   ```
+To update the locally-installed package, use the following commands:
+```bash
+conda activate commec-dev
+conda env update -f environment.yaml --prune
+```
+You can give the environment a custom name (other than commec-dev) by  adding --name custom-name to both the env create and env update commands.
 
 ### Troubleshooting
 
@@ -66,19 +147,22 @@ For further assistance, please open an issue on our [GitHub repository](https://
 
 ## Databases
 
-Before running the Common Mechanism, you must install the databases referenced for sequence screening. Please place all databases in the same folder (this folder can contain other databases or scripts). The resulting file structure (and required storage space) will be as follows:
+Before running the Common Mechanism, you must install the databases referenced for sequence screening. `commec` requires different databases depending on your usage.
 
+Run `commec setup` to interactively download the databases you need.
+
+After installation, your database directory should look like this:
 ```
 [databases_path]/
-[databases_path]/benign_db  (~350 Mb)
-[databases_path]/biorisk_db (~1.0 Gb)
-[databases_path]/nr_dmnd    (~276 Gb - optional)
-[databases_path]/nr_blast   (~375 Gb - optional)
-[databases_path]/nt_blast   (~280 Gb - optional)
-[databases_path]/taxonomy   (~450 Mb - optional)
+├── benign_db/	(~350 MB)
+├── biorisk_db/   (~1.2 GB)
+├── nr_dmnd/  	(~276 GB - optional)
+├── nr_blast/ 	(~375 GB - optional)
+├── nt_blast/ 	(~280 GB - optional)
+└── taxonomy/ 	(~450 MB - optional)
 ```
 
-### Required: custom biorisk and benign databases (\~1 Gb)
+### Required: Core databases (\~2 Gb)
 
 These custom databases are hosted in Backblaze and can be downloaded from either of the following URLs:
 
@@ -87,11 +171,11 @@ These custom databases are hosted in Backblaze and can be downloaded from either
 
 Then just unzip into your databases directory.
 
-### NCBI databases: required except by `-–fast` mode
+### Taxonomy databases (Required for Full Analysis)
 
 Unless you are only planning to screen in `--fast` mode, you will need databases to perform the taxonomy search. These include: 
 
-#### BLAST nr (\~375 Gb)</a>
+#### NCBI nr (\~375 Gb)</a>
 
 BLAST database files are available through the [NCBI BLAST FTP](https://ftp.ncbi.nlm.nih.gov/blast/db/) site, but since your \`commec\` conda environment should contain the `blast+` command-line tools, we recommend installing using the following commands:
 
@@ -113,7 +197,7 @@ tar -zxvf taxdump.tar.gz
 cp names.dmp nodes.dmp delnodes.dmp merged.dmp [databases_path]/taxonomy
 ```
 
-#### BLAST nt: required except if `--skip-nt-search` (\~280 Gb)
+#### NCBI nt: required except if `--skip-nt-search` (\~280 Gb)
 
 BLAST database files are available through the [NCBI BLAST FTP](https://ftp.ncbi.nlm.nih.gov/blast/db/) site, but since your \`commec\` conda environment should contain the `blast+` command-line tools, we recommend installing using the following commands:
 
@@ -128,3 +212,9 @@ update_blastdb.pl --passive --decompress nt
 We have found that DIAMOND is faster than BLAST for some searches, especially when testing obfuscated sequences. If you wish to test the relative speed and accuracy of BLAST vs DIAMOND search on your machine, you will need a DIAMOND-formatted nr database.
 
 You may format a database yourself if you wish, but please feel free to get in touch with the maintainers (<screening@ibbis.bio>) for an AWS S3 download link to an `nr_dmnd` folder which contains the DIAMOND database for NCBI nr (non-redundant) proteins built specifically for the Common Mechanism. The database contains 6 different parts, allowing DIAMOND to align input sequences against each section of the NCBI nr database in parallel, speeding up the search algorithm.
+
+## Next Steps
+
+- Try the [Tutorial](Tutorial) for a guided walkthrough
+- Review [Command Line Usage](Command-Line-Usage) for available options
+- Open a [GitHub Issue](https://github.com/ibbis-screening/common-mechanism/issues) if you encounter any difficulty
