@@ -1,8 +1,8 @@
 # Common Mechanism
 * [Home][home]
 * [Install Guide][install]
-* [Command Line Usage][usage]
 * [Tutorial][tutorial]
+* [Command Line Usage][usage]
 * Advanced Topics
   * [Extending With Your Own Databases][extending]
 
