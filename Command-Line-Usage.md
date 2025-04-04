@@ -1,4 +1,4 @@
-This guide provides instructions on how to use `commec` for DNA sequence screening. `commec` provides four subcommands:
+This guide provides instructions on how to use `commec` for DNA sequence screening. `commec` provides four subcommands: [screen](#screen), [flag][#flag], split and setup.
 
 ```bash
 # Run screening on a FASTA file
@@ -14,7 +14,7 @@ commec split input.fasta
 commec setup
 ```
 
-## screen
+## screen {#screen}
 
 The `screen` command runs a sequence through the following screening steps:
 
