@@ -15,7 +15,7 @@ If you want to make additional profile HMMs for the Common Mechanism to search f
 Usage:
 ``` 
 build_hmms.sh -f [multifasta.fasta] -n database_name
-cat database_name.hmm biorisk.hmm > biorisk.hmm
+sort database_name.hmm biorisk.hmm > biorisk.hmm
 rm biorisk.hmm.h*
 hmmpress biorisk.hmm
 ```
