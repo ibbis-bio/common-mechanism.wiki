@@ -9,10 +9,9 @@ conda config --add channels bioconda
 conda config --add channels conda-forge
 conda config --set channel_priority strict
 
-# Create an environment and install commec
+# Create and activate new environment
 conda create -n commec-env commec
 conda activate commec-env
-conda install commec
 
 # Download core databases using commec setup (~2GB)
 commec setup
@@ -58,12 +57,9 @@ conda config --add channels bioconda
 conda config --add channels conda-forge
 conda config --set channel_priority strict
 
-# Create new environment
+# Create and activate new environment
 conda create -n commec-env commec
-
-# Activate and install
 conda activate commec-env
-conda install commec
 
 # Verify installation
 commec --help
