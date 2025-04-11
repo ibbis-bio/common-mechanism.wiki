@@ -60,6 +60,7 @@ commec screen -d ~/databases -t 8 -p diamond input.fasta
 commec screen -d ~/databases -o results/my-screen -n input.fasta
 ```
 
+See Tutorial for information on [Using YAML to configure your commec runs](https://github.com/ibbis-bio/common-mechanism/wiki/Tutorial#using-yaml-to-configure-commec-screen) (recommended).
 
 ## flag
 
