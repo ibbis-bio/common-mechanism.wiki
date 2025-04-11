@@ -106,7 +106,7 @@ commec screen input.fasta -y db_config.yaml --threads 8 -v
 
 ### Warning: YAML hierarchy matters
 
-Configuration is loaded based on the hierarchical structure in [screen-default-config.yaml](https://github.com/ibbis-bio/common-mechanism/blob/main/commec/screen-default-config.yaml). Your overrides must follow the same hierarchical structure.
+Configuration is loaded based on the hierarchical structure in [screen-default-config.yaml](https://github.com/ibbis-bio/common-mechanism/blob/main/commec/screen-default-config.yaml). Your overrides must follow the same hierarchical structure; values outside of this structure will not be used. Contrast: 
 
 #### db_config.yaml
 ```
@@ -120,6 +120,7 @@ databases:
 
 resulting in the `regulated_nt` path being set to _/mnt/share/bioinformatics/ncbi/blast/nt_core/nt_, but this, because of the missing top-level `databases` field, will not:
 
+#### error_in_formatting_confg.yaml
 ```yaml
 base_paths:
   default: /mnt/cloud-user/data/commec-dbs/
