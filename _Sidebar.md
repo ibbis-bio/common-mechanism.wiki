@@ -2,7 +2,7 @@
 * [Home][home]
 * [Install Guide][install]
 * [Tutorial][tutorial]
-  * [Using YAML to configure commec screen][yaml]
+  * [Using YAML to configure screen][yaml]
 * [Command Line Usage][usage]
 * Advanced Topics
   * [Extending With Your Own Databases][extending]
