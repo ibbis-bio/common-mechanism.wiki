@@ -1,48 +1,104 @@
-The common-mechanism repo contains some example FASTA queries pulled from the iGEM registry, including some that should be flagged in screening.
+This tutorial will guide you through your first DNA sequence screening using commec. We'll start with fast mode screening and then explore more advanced features.
 
-## Example data
+## Fast Mode Quickstart
+For most users, this is the fastest way to get started:
 
-See common-mechanism/example-data/README.md for more information on the queries.
-
-* `common-mechanism/example-data/test_igem_queries.fasta`: a multifasta with all the test sequences
-* `common-mechanism/example-data/test_igem_queries/BBa_*`: individual FASTA files for each record in `test_igem_queries.fasta`
-
-
-## Example `--fast` mode screen
-
-Running the following command
+```bash
+# Download core databases using commec setup (~2GB)
+commec setup
+```
+You should then create a config YAML file pointing to your databases (you can add any other parameters you will want by default). We recommend running with 4 threads:
 
 ```
-commec screen -d ~/repos/cm_databases/ -o ./fast-test igem_test_queries/BBa_K380009_A_20830_Coding_Protein_A_Z-domain.fasta --fast
+cat <<EOF > config.yaml
+base_paths:
+  default: /mnt/data/home/ec2-user/cm-dbs/
+threads: 4
+EOF
+```
+You can now run fast mode screening on an input FASTA of your choice with:
+```bash
+commec screen --fast input.fasta -y config.yaml
 ```
 
-will produce the following `fast-test.screen` output (with different timestamps):
+## Using YAML to configure commec screen
+
+We recommend configuring your `commec screen` runs by providing a YAML file:
 
 ```
->> STEP 1: Checking for biorisk genes...
-                 --> Biorisks: Regulated gene in bases 2 to 58: FLAG
-                     Gene: Immunoglobulin G-binding protein A 
- STEP 1 completed at 2024-05-07 13:36:26
- >> FAST MODE: Skipping steps 2-3
- SKIPPING STEP 3: Nucleotide search
->> STEP 4: Checking any pathogen regions for benign components...
-        ...no regulated regions to clear
->> COMPLETED AT 2024-05-07 13:36:27
+commec screen input.fasta -y config.yaml
+```
+By default, the `commec` package will use the [screen-default-config.yaml](https://github.com/ibbis-bio/common-mechanism/blob/main/commec/screen-default-config.yaml) included in the package to provide defaults for all `screen` parameters not provided on the command line. This file has the following contents:
+
+```yaml
+base_paths:
+  default: commec-dbs/
+databases:
+  benign:
+    cm:
+      path: '{default}benign_db/benign.cm'
+    fasta:
+      path: '{default}benign_db/benign.fasta'
+    hmm:
+      path: '{default}benign_db/benign.hmm'
+  biorisk_hmm:
+    path: '{default}biorisk_db/biorisk.hmm'
+  regulated_nt:
+    path: '{default}nt_blast/nt'
+  regulated_protein:
+    blast:
+      path: '{default}nr_blast/nr'
+    diamond:
+      path: '{default}nr_dmnd/nr.dmnd'
+  taxonomy:
+      path: "{default}taxonomy/"
+      regulated_taxids: "{default}biorisk_db/reg_taxids.txt"
+      benign_taxids: "{default}benign_db/vax_taxids.txt"
+threads: 1
+diamond_jobs: null
+do_cleanup: False
+force: False
+in_fast_mode: False
+protein_search_tool: 'blastx'
+resume: False
+skip_nt_search: False
+verbose: False
 ```
 
-If you then run `commec flag .` you will see the following output:
+### Pointing to locally-installed databases directory
 
+Most users will not have downloaded databases to `commec-dbs` and will want to override the default databases directory. If you have placed all of your databases in a single directory, you may be able to only override the default base path, for example by providing the following override yaml in the command line:
+
+#### default_override.yaml
+```yaml
+base_paths:
+  default: /mnt/cloud-user/data/commec-dbs/
 ```
-Flags:  1 / 1
-Errors:  0
+Overriding `default` gives you the same behaviour as providing that directory to the `-d/--databases` argument:
+
+```bash
+# These commands will behave identically
+commec screen --fast input.fasta -y default_override.yaml
+commec screen --fast input.fasta -d /mnt/cloud-user/data/commec-dbs/
 ```
 
-and two flag files should be created, with the following content:
+### Pointing to locally-installed databases in multiple locations
 
+More complex overrides are possible. For example, if you are on a shared compute cluster that already has NCBI databases installed, and you know that you want your runs to use up to 4 threads, you might use the following configuration: 
+
+#### db_config.yaml
+```yaml
+base_paths:
+  default: /mnt/cloud-user/data/commec-dbs/
+  ncbi: /mnt/share/bioinformatics/ncbi/blast/
+  regulated_nt:
+    path: '{ncbi}/nt_core/nt'
+  regulated_protein:
+    path: '{ncbi}/nr/nr'
+threads: 4
 ```
-> cat flags.csv
-filename,biorisk,virulence_factor,regulated_virus,regulated_bacteria,regulated_eukaryote,mixed_regulated_and_non_reg,benign
-fast-test.screen,F,P,-,-,-,-,-
-> cat flags_recommended.csv
-fast-test.screen,F
+You can combine YAML configuration and command-line flags. For example, if you want to debug a run using the above configuration, and test whether it’s faster with 8 threads, you might run:
+
+```bash
+commec screen input.fasta -y db_config.yaml --threads 8 -v
 ```
