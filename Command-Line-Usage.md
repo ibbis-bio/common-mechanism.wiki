@@ -49,6 +49,8 @@ You must provide a database path either through the `-d` argument of via a confi
 
 
 ### Examples
+See Tutorial for information on [Using YAML to configure your commec runs](https://github.com/ibbis-bio/common-mechanism/wiki/Tutorial#using-yaml-to-configure-commec-screen) (recommended).
+
 ```bash
 # Fast mode screening
 commec screen -d ~/databases --fast input.fasta
@@ -58,9 +60,11 @@ commec screen -d ~/databases -t 8 -p diamond input.fasta
 
 # Custom output location, skip nucleotide search
 commec screen -d ~/databases -o results/my-screen -n input.fasta
+
+# All configuration can be done through YAML (recommended)
+commec screen -y config.yaml input.fasta
 ```
 
-See Tutorial for information on [Using YAML to configure your commec runs](https://github.com/ibbis-bio/common-mechanism/wiki/Tutorial#using-yaml-to-configure-commec-screen) (recommended).
 
 ## flag
 
