@@ -91,6 +91,7 @@ More complex overrides are possible. For example, if you are on a shared compute
 base_paths:
   default: /mnt/cloud-user/data/commec-dbs/
   ncbi: /mnt/share/bioinformatics/ncbi/blast/
+databases:
   regulated_nt:
     path: '{ncbi}/nt_core/nt'
   regulated_protein:
@@ -102,3 +103,29 @@ You can combine YAML configuration and command-line flags. For example, if you w
 ```bash
 commec screen input.fasta -y db_config.yaml --threads 8 -v
 ```
+
+### Warning: YAML hierarchy matters
+
+Configuration is loaded based on the hierarchical structure in [screen-default-config.yaml](https://github.com/ibbis-bio/common-mechanism/blob/main/commec/screen-default-config.yaml). Your overrides must follow the same hierarchical structure.
+
+#### db_config.yaml
+```
+base_paths:
+  default: /mnt/cloud-user/data/commec-dbs/
+  ncbi: /mnt/share/bioinformatics/ncbi/blast/
+databases:
+  regulated_nt:
+    path: '{ncbi}/nt_core/nt'
+```
+
+resulting in the `regulated_nt` path being set to _/mnt/share/bioinformatics/ncbi/blast/nt_core/nt_, but this, because of the missing top-level `databases` field, will not:
+
+```yaml
+base_paths:
+  default: /mnt/cloud-user/data/commec-dbs/
+  ncbi: /mnt/share/bioinformatics/ncbi/blast/
+  regulated_nt:
+    path: '{ncbi}/nt_core/nt`
+```
+
+and `regulated_nt` will be set to _/mnt/cloud-user/data/commec-dbs/nt_blast/nt_ (the default `path`, using the user-specified `default` base_path).
