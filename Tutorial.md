@@ -95,7 +95,8 @@ databases:
   regulated_nt:
     path: '{ncbi}/nt_core/nt'
   regulated_protein:
-    path: '{ncbi}/nr/nr'
+    blast:
+      path: '{ncbi}/nr/nr'
 threads: 4
 ```
 You can combine YAML configuration and command-line flags. For example, if you want to debug a run using the above configuration, and test whether it’s faster with 8 threads, you might run:
