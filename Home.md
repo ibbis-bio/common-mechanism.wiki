@@ -1,7 +1,7 @@
 # Welcome to the `commec` wiki!
 <picture style="max-width: 250px; display: inline-block;">
 	<source media="(prefers-color-scheme: dark)" srcset="https://ibbis.bio/wp-content/uploads/2025/06/COMMEC_Logo_Horiz_Color_IBBIS_onDark.png">
-	<img align="left" alt="commec logo" src="https://ibbis.bio/wp-content/uploads/2025/06/COMMEC_Logo_Horiz_Color_IBBIS_onWhite.png">
+	<img align="left" alt="commec logo" style="max-width: 250px;" src="https://ibbis.bio/wp-content/uploads/2025/06/COMMEC_Logo_Horiz_Color_IBBIS_onWhite.png">
 </picture>
 
 `commec` is a free, open-source tool for DNA sequence screening that identifies sequences of concern and regulated pathogens. It is run by the [International Biosecurity and Biosafety Initiative for Science](https://ibbis.bio/) under the [Common Mechanism](https://ibbis.bio/common-mechanism/) project.
