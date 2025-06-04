@@ -1,7 +1,10 @@
 # Welcome to the `commec` wiki!
-`commec` is a free, open-source tool for DNA sequence screening that identifies sequences of concern and regulated pathogens. It is run by the International Biosecurity and Biosafety Initiative for Science (IBBIS) under the[ Common Mechanism](https://ibbis.bio/common-mechanism/) project.
+<picture style="max-width: 250px; display: inline-block;">
+	<source media="(prefers-color-scheme: dark)" srcset="https://ibbis.bio/wp-content/uploads/2025/06/COMMEC_Logo_Horiz_Color_IBBIS_onDark.png">
+	<img align="left" alt="commec logo" src="https://ibbis.bio/wp-content/uploads/2025/06/COMMEC_Logo_Horiz_Color_IBBIS_onWhite.png">
+</picture>
 
-![Common Mechanism banner](https://ibbis.bio/wp-content/uploads/2024/05/commec-v0.1.0-banner.png)
+`commec` is a free, open-source tool for DNA sequence screening that identifies sequences of concern and regulated pathogens. It is run by the [International Biosecurity and Biosafety Initiative for Science](https://ibbis.bio/) under the [Common Mechanism](https://ibbis.bio/common-mechanism/) project.
 
 ## Getting Started
 1. [Install Guide](https://github.com/DNA-Screening/CommonMechanism/wiki/install) - quickstart, set up commec and required databases
@@ -31,7 +34,13 @@ The `commec screen` command runs a sequence through the following screening step
    *  **Nucleotide scan**: BLASTN search against NCBI nt (optional)
 3. **Benign search**: Clear earlier flags based on matches to house-keeping or benign sequences
 
-With `--fast` mode, the biorisk scan to identify sequences of concern can be run in seconds on a laptop using under 1 Gb of curated databases. This can be used to add resilience to existing screening pipelines. Comprehensive screening of all regulated pathogens requires the taxonomy search, and expected to be run in a high-performance bioinformatics computing environment, requiring 275-650 Gb of reference databases and at least 20 Gb of RAM. See [Install Guide](Install) for more details.
+## Installation
+
+See [Install Guide](Install) for more details.
+
+A lightweight version of commec, using only the biorisk scan to identify certain sequences of concern, can be run in seconds on a laptop using under 1 Gb of curated databases. **This can be used to add resilience to existing screening pipelines, but does not meet full regulatory compliance**.
+
+Comprehensive screening of all regulated pathogens requires the taxonomy search, and is expected to be run in a high-performance bioinformatics computing environment, requiring 275-650 Gb of reference databases and at least 20 Gb of RAM.
 
 ## Support
 For any questions or issues:
