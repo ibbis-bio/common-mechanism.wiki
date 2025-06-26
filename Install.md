@@ -39,7 +39,7 @@ commec screen --fast input.fasta -y config.yaml
 - **Disk space**: depends on use case. Note that additional space will be required to store the output of runs.
   - –fast mode: 2 GB custom databases
   - full search: \~275 - 650 GB, depending on protein/nt databases used
-- **RAM**: while most jobs run with 20GB RAM or less, unless running in `--fast` mode it is best to allow 100GB for RAM-intensive queries.
+- **RAM**: while most jobs run with 20GB RAM or less, unless running in `--skip-tx` mode it is best to allow 100GB for RAM-intensive queries.
 - **CPU**: at least 4 threads recommended to improve protein homology search speed.
 
 ## Installation Methods
@@ -165,16 +165,13 @@ After installation, your database directory should look like this:
 
 ### Required: Core databases (\~2 Gb)
 
-These custom databases are hosted in Backblaze and can be downloaded from either of the following URLs:
+These custom databases are hosted in Github Large File Storage, and can be downloaded from the [commec-databases](https://github.com/ibbis-bio/commec-databases) repository
 
-- Friendly URL: <https://f005.backblazeb2.com/file/common-mechanism-dbs/common-mechanism-dbs.zip>
-- S3-compatible URL: <https://common-mechanism-dbs.s3.us-east-005.backblazeb2.com/common-mechanism-dbs.zip>
-
-Then just unzip into your databases directory.
+Pick the latest release, and extract the commec-dbs.zip into your chose database directory.
 
 ### Taxonomy databases (Required for Full Analysis)
 
-Unless you are only planning to screen in `--fast` mode, you will need databases to perform the taxonomy search. These include: 
+Unless you are only planning to screen in `--skip-tx` mode, you will need databases to perform the taxonomy search. These include: 
 
 #### NCBI nr (\~375 Gb)</a>
 
@@ -198,15 +195,17 @@ tar -zxvf taxdump.tar.gz
 cp names.dmp nodes.dmp delnodes.dmp merged.dmp [databases_path]/taxonomy
 ```
 
-#### NCBI nt: required except if `--skip-nt-search` (\~280 Gb)
+#### NCBI nt: required except if `--skip-nt` (\~280 Gb)
 
 BLAST database files are available through the [NCBI BLAST FTP](https://ftp.ncbi.nlm.nih.gov/blast/db/) site, but since your \`commec\` conda environment should contain the `blast+` command-line tools, we recommend installing using the following commands:
 
 ```
 mkdir [databases_path]//blast_nt
 cd [databases_path]/blast_nt
-update_blastdb.pl --passive --decompress nt
+update_blastdb.pl --passive --decompress core_nt
 ```
+
+commec screen uses core_nt by default.
 
 #### DIAMOND-formatted nr: only required if `--protein-search-tool 'diamond'` (\~276 Gb)
 
