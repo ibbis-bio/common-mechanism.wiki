@@ -174,7 +174,7 @@ Note that the biorisk, protein and nucleotide search columns may take multiple s
 If you have been using commec already, you may be excited to see the new features offered in the 1.0 release! Here you will find some quick-start information to help orient those who are already familiar with using previous versions of commec.
 
 #### New output formats:
-commec now outputs a `.screen.json`, an `.html` file, and a `.log`, instead of just a `.screen` text file.
+commec now outputs a `.output.json`, an `.html` file, and a `.log`, instead of just a `.screen` text file.
  * `.output.json` is a JSON format text file, which contains the core output data of commec screen, in a human readable, albeit dense, format. It is also handy to pass off to any other custom scripts you may use.
  * `.screen.log` is the formatted log, also printed to console, typcially useful for in depth debugging (with --verbose) or just checking on the final output in a short-form table. This output is the most similar to the previous .screen file, however is more organised at a per-query level.
  * `_summary.html` Provides a graphical output, highlighting which regions of your input queries were flagged, and/or subsequently cleared.
@@ -191,4 +191,5 @@ commec now outputs a `.screen.json`, an `.html` file, and a `.log`, instead of j
 
  `--fast-mode` has been rebranded as `--skip-tx`, to better reflect that this is infact a truncated version of the commecs screen pipeline, which skips taxonomy searches.
 
- 
+#### commec flag
+the `commec flag` command now parses the new `.output.json` files, instead of the previous `.screen` log files, and forms a single `.csv`. If you need to run flag on `.screen` and `.json` files, there is a helper script: dev_scripts/flag-legacy.py, which can do this for you.

@@ -68,11 +68,11 @@ commec screen -y config.yaml input.fasta
 
 ## flag
 
-The `flag` command produces a CSV. Each line in each CSV corresponds to query from commec generated .screen.json files.
+The `flag` command produces a CSV. Each line in each CSV corresponds to query from commec generated .output.json files.
 
 | Argument  | Type | Description |
 | ------------- | ------------- | ------------- |
-| directory  | Required | Directory containing .screen.json files to summarize  |
+| directory  | Required | Directory containing .output.json files to summarize  |
 | -o OUTPUT, --output OUTPUT  | Optional | Output directory name (defaults to directory name if not provided) |
 | -r, --recursive | Optional flag  | Search directory recursively for json files  |
 
