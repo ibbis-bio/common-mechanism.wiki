@@ -34,27 +34,28 @@ By default, the `commec` package will use the [screen-default-config.yaml](https
 base_paths:
   default: commec-dbs/
 databases:
-  low_concern:
-    cm:
-      path: '{default}benign_db/benign.cm'
-    fasta:
-      path: '{default}benign_db/benign.fasta'
-    hmm:
-      path: '{default}benign_db/benign.hmm'
-  biorisk_hmm:
-    path: '{default}biorisk_db/biorisk.hmm'
-    annotations: '{default}biorisk_db/biorisk_annotations.csv'
-  regulated_nt:
-    path: '{default}nt_blast/core_nt'
+  biorisk:
+    path: '{default}biorisk/biorisk.hmm'
+    taxids: "{default}biorisk/reg_taxids.txt"
+    annotations: '{default}biorisk/biorisk_annotations.csv'
   regulated_protein:
     blast:
       path: '{default}nr_blast/nr'
     diamond:
       path: '{default}nr_dmnd/nr.dmnd'
+  regulated_nt:
+    path: '{default}nt_blast/core_nt'
+  low_concern:
+    rna:
+      path: '{default}low_concern/rna/benign.cm'
+    dna:
+      path: '{default}low_concern/dna/benign.fasta'
+    protein:
+      path: '{default}low_concern/protein/benign.hmm'
+    taxids: "{default}low_concern/vax_taxids.txt"
+    annotations: '{default}low_concern/low_concern_annotations.tsv'
   taxonomy:
       path: "{default}taxonomy/"
-      regulated_taxids: "{default}biorisk_db/reg_taxids.txt"
-      low_concern_taxids: "{default}benign_db/vax_taxids.txt"
 threads: 1
 diamond_jobs: null
 do_cleanup: False
@@ -168,3 +169,26 @@ Note that the biorisk, protein and nucleotide search columns may take multiple s
 | mixed | (protein/nucleotide only) Equally-good best match is to regulated- and non-regulated organisms |
 | warn | (biorisk only) Significant hit to a virulence factor, but these are often shared between regulated and non-regulated organisms |
 | flag (cleared) | All flags were cleared during the non-concern step |
+
+### Transitioning to version 1.0
+If you have been using commec already, you may be excited to see the new features offered in the 1.0 release! Here you will find some quick-start information to help orient those who are already familiar with using previous versions of commec.
+
+#### New output formats:
+commec now outputs a `.screen.json`, an `.html` file, and a `.log`, instead of just a `.screen` text file.
+ * `.output.json` is a JSON format text file, which contains the core output data of commec screen, in a human readable, albeit dense, format. It is also handy to pass off to any other custom scripts you may use.
+ * `.screen.log` is the formatted log, also printed to console, typcially useful for in depth debugging (with --verbose) or just checking on the final output in a short-form table. This output is the most similar to the previous .screen file, however is more organised at a per-query level.
+ * `_summary.html` Provides a graphical output, highlighting which regions of your input queries were flagged, and/or subsequently cleared.
+
+ #### New Input formats:
+ As well as familarising yourself with commecs output formats, it is also important to consider potential changes to the input databases setup, as well as input query `.fasta` files.
+ * `.fasta` files support multiple queries in a single file. Each query will be treated independantly throughout the commec screen pipeline.
+ * The standard commec database folder layout has changed, and the download location of the latest commec biorisk and low-concern databases has switched to github. The databases are easily downloaded to a desired location using the `commec setup` command.
+ * The standard input .yaml config file setup has change, invalid keys will result in warnings in commec screen, but it is recommend you regenerate any .yaml config files you use to match the keys in the [defaults example](https://github.com/ibbis-bio/common-mechanism/blob/main/commec/screen-default-config.yaml).
+ * The default nucleotide database for commec is now `nt_core`. This database is smaller, and faster than nt, whilst still retaining the sensitivity requirements for commec screen.
+
+ #### Altered wordings
+ To better facilitate understanding, several terms in commec have changed. The Benign Step, has been renamed to the Low-concern Step. Similarly the benign databases are databases of Low-concern.
+
+ `--fast-mode` has been rebranded as `--skip-tx`, to better reflect that this is infact a truncated version of the commecs screen pipeline, which skips taxonomy searches.
+
+ 
