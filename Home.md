@@ -22,7 +22,7 @@
 The tool provides four subcommands:
 
 1. `screen`: Run Common Mechanism screening on an input FASTA file.
-2. `flag`: Parse all `.screen` files in a directory and create two CSV files of flags raised.
+2. `flag`: Parse all .screen, or .json files in a directory and create CSVs of flags raised.
 3. `split`: Split a multi-record FASTA file into individual files, one for each record.
 4. `setup`: Download core databases needed for commec screening.
 
