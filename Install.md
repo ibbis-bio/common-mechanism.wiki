@@ -106,7 +106,6 @@ RUN wget -O commec-dbs.zip https://f005.backblazeb2.com/file/common-mechanism-db
 commec-dbs.zip || true
 ```
 
-
 ### Install from source
 
 You can install from source, which may be useful for development. The `main` branch should contain release-ready code, while feature development should begin from the `develop` branch.
@@ -124,7 +123,7 @@ conda activate commec-dev
 To update the locally-installed package, use the following commands:
 ```bash
 conda activate commec-dev
-conda env update -f environment.yaml --prune
+conda env update -f environment.yaml --prune [-n commec-dev]
 ```
 You can give the environment a custom name (other than commec-dev) by  adding --name custom-name to both the env create and env update commands.
 
@@ -167,7 +166,7 @@ After installation, your database directory should look like this:
 
 These custom databases are hosted in Github Large File Storage, and can be downloaded from the [commec-databases](https://github.com/ibbis-bio/commec-databases) repository
 
-Pick the latest release, and extract the commec-dbs.zip into your chose database directory.
+Pick the latest release, and extract the commec-dbs.zip into your chosen database directory.
 
 ### Taxonomy databases (Required for Full Analysis)
 
@@ -200,12 +199,12 @@ cp names.dmp nodes.dmp delnodes.dmp merged.dmp [databases_path]/taxonomy
 BLAST database files are available through the [NCBI BLAST FTP](https://ftp.ncbi.nlm.nih.gov/blast/db/) site, but since your \`commec\` conda environment should contain the `blast+` command-line tools, we recommend installing using the following commands:
 
 ```
-mkdir [databases_path]//blast_nt
+mkdir [databases_path]/blast_nt
 cd [databases_path]/blast_nt
 update_blastdb.pl --passive --decompress core_nt
 ```
 
-commec screen uses core_nt by default.
+commec `screen` uses core_nt by default.
 
 #### DIAMOND-formatted nr: only required if `--protein-search-tool 'diamond'` (\~276 Gb)
 
