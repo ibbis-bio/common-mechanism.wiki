@@ -42,7 +42,7 @@ commec screen --fast input.fasta -y config.yaml
 - **RAM**: while most jobs run with 20GB RAM or less, unless running in `--skip-tx` mode it is best to allow 100GB for RAM-intensive queries.
 - **CPU**: at least 4 threads recommended to improve protein homology search speed.
 
-## Installation Methods
+## Installing the `commec` package
 
 The `commec` package has both Python and command-line dependencies, as the pipeline makes use of bioinformatics tools such as `BLAST` and `hmmer`.
 
@@ -145,17 +145,19 @@ This can be solved by running the following commands in order (which is part of 
 
 For further assistance, please open an issue on our [GitHub repository](https://github.com/ibbis-screening/common-mechanism/issues).
 
-## Databases
+## Installing the `commec` databases
 
 Before running the Common Mechanism, you must install the databases referenced for sequence screening. `commec` requires different databases depending on your usage.
 
-Run `commec setup` to interactively download the databases you need.
+### Install with `commec setup` (recommended)
+
+You can run `commec setup` to interactively download the databases you need.
 
 After installation, your database directory should look like this:
 ```
 [databases_path]/
-├── benign_db/	(~350 MB)
-├── biorisk_db/   (~1.2 GB)
+├── biorisk/	(~350 MB)
+├── low_concern/   (~1.2 GB)
 ├── nr_dmnd/  	(~276 GB - optional)
 ├── nr_blast/ 	(~375 GB - optional)
 ├── nt_blast/ 	(~280 GB - optional)
