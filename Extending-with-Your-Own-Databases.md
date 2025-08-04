@@ -10,7 +10,7 @@ If you want to add additional taxon IDs for the Common Mechanism to clear if it 
 
 ## Protein families to flag
 
-If you want to make additional profile HMMs for the Common Mechanism to search for, simply create a multifasta of your protein sequences, and run [`build_hmms.sh`](https://github.com/nwheeler443/build_hmms/). You can then add the models to the biorisk database in the `biorisk_db` folder:
+If you want to make additional profile HMMs for the Common Mechanism to search for, simply create a multifasta of your protein sequences, and run [`build_hmms.sh`](https://github.com/nwheeler443/build_hmms/). You can then add the models to the biorisk database in the `biorisk` folder:
 
 Usage:
 ``` 
@@ -29,7 +29,7 @@ You will then need to add rows to the `biorisk_annotations.csv` file. The rows m
 
 ## Protein families to clear
 
-If you want to incorporate your own collection of known benign proteins, you can follow a similar process in the `benign_db` folder:
+If you want to incorporate your own collection of known low concern proteins, you can follow a similar process in the `low_concern` folder:
 
 ``` 
 build_hmms.sh -f [multifasta.fasta] -n database_name

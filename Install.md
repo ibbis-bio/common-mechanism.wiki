@@ -156,8 +156,13 @@ You can run `commec setup` to interactively download the databases you need.
 After installation, your database directory should look like this:
 ```
 [databases_path]/
+<<<<<<< HEAD
 ├── biorisk/	(~350 MB)
 ├── low_concern/   (~1.2 GB)
+=======
+├── low concern_db/	(~350 MB)
+├── biorisk_db/   (~1.2 GB)
+>>>>>>> e62711c (Updated some remnant benign wordings to low concern.)
 ├── nr_dmnd/  	(~276 GB - optional)
 ├── nr_blast/ 	(~375 GB - optional)
 ├── nt_blast/ 	(~280 GB - optional)
