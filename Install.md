@@ -27,17 +27,17 @@ threads: 4
 EOF
 ```
 
-Within your conda environment, you can now run fast mode screening on an input FASTA of your choice with:
+Within your conda environment, you can now run screen with `--skip-tx` on an input FASTA of your choice with:
 
 ```bash
-commec screen --fast input.fasta -y config.yaml
+commec screen --skip-tx input.fasta -y config.yaml
 ```
 
 ## System Requirements
 - **Operating system**: `commec` has only been extensively tested on Linux systems; it can also be run through a Docker biocontainer
 - **Software**: Python >=3.10 and Conda (we recommend either [Miniconda](https://docs.conda.io/en/latest/miniconda.html) or [Miniforge](https://github.com/conda-forge/miniforge))
 - **Disk space**: depends on use case. Note that additional space will be required to store the output of runs.
-  - –fast mode: 2 GB custom databases
+  - using `–-skip-tx`: 2 GB custom databases
   - full search: \~275 - 650 GB, depending on protein/nt databases used
 - **RAM**: while most jobs run with 20GB RAM or less, unless running in `--skip-tx` mode it is best to allow 100GB for RAM-intensive queries.
 - **CPU**: at least 4 threads recommended to improve protein homology search speed.
@@ -79,7 +79,7 @@ Then, in the command prompt (via terminal or Docker Desktop) run:
 docker pull quay.io/biocontainers/commec:0.3.2--pyhdfd78af_1
 docker run quay.io/biocontainers/commec:0.3.2--pyhdfd78af_1 commec -help
 ```
-To run commec with Docker, you will need to set up your databases and then mount them. So, for example, if you’ve downloaded the databases for –fast mode and placed them and the FASTA you wanted to screen in the folder “Documents\Commec”, you will run:
+To run commec with Docker, you will need to set up your databases and then mount them. So, for example, if you’ve downloaded the databases for `–-skip-tx` and placed them and the FASTA you wanted to screen in the folder “Documents\Commec”, you will run:
 ```bash
 docker run -it -v "Documents\Commec:/mnt/files" quay.io/biocontainers/commec:0.3.2--pyhdfd78af_1
 ```
@@ -89,12 +89,12 @@ docker run -it -v "your\path\to\folder:/mnt/files" -v "your\other\path\to\folder
 ```
 Within the container (if using Docker Desktop), you should then be able to write a command like:
 ```
-commec screen -d /mnt/files/databases/ /mnt/files/sequence.fasta --fast
+commec screen -d /mnt/files/databases/ /mnt/files/sequence.fasta --skip-tx
 ```
 
 You can also concatenate these commands if running from a command line:
 ```
-docker run -it -v "Documents\Commec:/mnt/files" quay.io/biocontainers/commec:0.3.2--pyhdfd78af_1 commec screen -d /mnt/files/databases/ /mnt/files/sequence.fasta --fast
+docker run -it -v "Documents\Commec:/mnt/files" quay.io/biocontainers/commec:0.3.2--pyhdfd78af_1 commec screen -d /mnt/files/databases/ /mnt/files/sequence.fasta --skip-tx
 ```
 
 You can also write a dockerfile to directly pull the databases needed from (thanks to [mcrone for the suggestion](https://github.com/ibbis-bio/common-mechanism/issues/28)):

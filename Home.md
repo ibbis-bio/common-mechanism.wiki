@@ -32,7 +32,7 @@ The `commec screen` command runs a sequence through the following screening step
 2. **Taxonomy Search**: look for best matches to regulated pathogens using a two-step process:
    * **Protein scan**: BLASTX/DIAMOND search against NCBI nr
    *  **Nucleotide scan**: BLASTN search against NCBI nt (optional)
-3. **Benign search**: Clear earlier flags based on matches to house-keeping or benign sequences
+3. **Low concern search**: Clear earlier flags based on matches to house-keeping or sequences of low concern
 
 ## Installation
 

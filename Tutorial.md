@@ -1,4 +1,4 @@
-This tutorial will guide you through your first DNA sequence screening using commec. We'll start with fast mode screening and then explore more advanced features.
+This tutorial will guide you through your first DNA sequence screening using commec. We'll start with lightweight screening using `--skip-tx` and then explore more advanced features.
 
 ## Quickstart with skip taxonomy
 For most users, this is the fastest way to get started:
@@ -80,8 +80,8 @@ Overriding `default` gives you the same behaviour as providing that directory to
 
 ```bash
 # These commands will behave identically
-commec screen --fast input.fasta -y default_override.yaml
-commec screen --fast input.fasta -d /mnt/cloud-user/data/commec-dbs/
+commec screen --skip-tx input.fasta -y default_override.yaml
+commec screen --skip-tx input.fasta -d /mnt/cloud-user/data/commec-dbs/
 ```
 
 ### Pointing to locally-installed databases in multiple locations
