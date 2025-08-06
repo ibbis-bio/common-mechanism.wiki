@@ -5,10 +5,10 @@
   * [Using YAML to configure `screen`][yaml]
   * [Interpreting `commec screen` results][screen]
   * [Interpreting `commec flag` outputs][flag]
-  * [Transitioning to version 1.0][transition]
 * [Command Line Usage][usage]
-* Advanced Topics
+* Additional Topics
   * [Extending With Your Own Databases][extending]
+  * [Transitioning to version 1.0][transition]
 
 [home]: https://github.com/DNA-Screening/CommonMechanism/wiki
 [install]:https://github.com/DNA-Screening/CommonMechanism/wiki/install
@@ -18,4 +18,4 @@
 [yaml]:https://github.com/ibbis-bio/common-mechanism/wiki/Tutorial#using-yaml-to-configure-commec-screen
 [screen]:https://github.com/ibbis-bio/common-mechanism/wiki/Tutorial#interpreting-commec-screen-results
 [flag]:https://github.com/ibbis-bio/common-mechanism/wiki/Tutorial#interpreting-commec-flag-outputs
-[transition]:https://github.com/ibbis-bio/common-mechanism/wiki/Tutorial#transitioning-to-version-1.0
+[transition]:https://github.com/ibbis-bio/common-mechanism/wiki/Transition
