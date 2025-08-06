@@ -24,3 +24,31 @@ commec now outputs a `.output.json`, an `.html` file, and a `.log`, instead of j
 
 #### commec flag
 the `commec flag` command now parses the new `.output.json` files, instead of the previous `.screen` log files, and forms a single `.csv`. If you need to run flag on `.screen` and `.json` files, there is a helper script: dev_scripts/flag-legacy.py, which can do this for you.
+
+## v0 Command Line Usage
+
+You will find the current [Command Line Usage][https://github.com/DNA-Screening/CommonMechanism/wiki/Command-Line-Usage] on another page.
+
+### screen arguments
+
+The arguments for `flag`, `setup`, and `split` were unchanged from v0 to v1.
+
+| Argument  | Type | Description |
+| ------------- | ------------- | ------------- |
+| fasta_file  | Required | FASTA file to screen. Should only contain a single query  |
+| -d DATABASE_DIR, --databases DATABASE_DIR | Required (unless -y specified)  | Path to directory containing reference databases (e.g. taxonomy, protein, HMM)  |
+| -y CONFIG_YAML, --config CONFIG_YAML  | Required (unless -d specified) | Configuration for screen run in YAML format, including custom database paths  |
+| **Screen  run logic options** |
+| -f, --fast   | Optional flag | Run in fast mode and skip taxonomy homology search |
+| -p {blastx,diamond}, --protein-search-tool {blastx,diamond} | Optional | Tool for protein homology search to identify regulated pathogens (default: blastx) |
+| -n, --skip-nt  | Optional flag | Skip nucleotide search (regulated pathogens will only be identified based on protein hits) |
+| **Parallelisation options** |
+| -t THREADS, --threads THREADS | Optional | Maximum number of CPU threads to use. Passed to search tools. (default: 1) |
+|  -j DIAMOND_JOBS, --diamond-jobs DIAMOND_JOBS | Optional, diamond-only | Number of runs to do in parallel on split Diamond database (to increase speed, DIAMOND databases have been split into several parts) |
+| **Output options** |
+| -v, --verbose  | Optional flag | Output verbose (i.e. DEBUG-level) logs |
+| -o OUTPUT_PREFIX, --output OUTPUT_PREFIX | Optional | Prefix for output files. Can be a string (interpreted as output basename) or a directory (files will be output there, names determined from input FASTA). Defaults to location of input FASTA.  |
+| -c, --cleanup  | Optional flag |Delete intermediate output files for run |
+| -F, --force  | Optional flag |Overwrite any pre-existing output for run (cannot be used with --resume) |
+| -R, --resume  | Optional flag |Re-use any pre-existing output run (cannot be used with --force) |
+
