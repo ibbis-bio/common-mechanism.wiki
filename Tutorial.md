@@ -134,9 +134,137 @@ base_paths:
 
 and `regulated_nt` will be set to _/mnt/cloud-user/data/commec-dbs/nt_blast/nt_ (the default `path`, using the user-specified `default` base_path).
 
-## Understanding commec flag outputs
+## Interpreting commec screen results
+We have included a number of example files, which illustrate different possible screening outcomes. Note these examples have been run as a single multi-query i.e. with all sequences as individual entries in a single `.fasta` file as input to `commec screen`, with the outputs found inside the commec install directory in the [`example_data/`](https://github.com/ibbis-bio/common-mechanism/tree/main/example_data) folder.
 
-The `commec flag` command produces a CSV. Each line in each CSV corresponds to a screen result of a individual query (i.e. a record from an input fasta file).
+We can interrogate the outcome of commec screen for each example through its entries in the [`_summary.html`]() graphical report, as well the [`output.json`]() data file.
+
+### Example 1: BBa_K5108009_creA_
+
+This is a [composite DNA part](https://parts.igem.org/Part:BBa_K5108009) developed by 2024 iGEM team Toulouse-INSA-UPS for space exploration applications. It is an artificial operon composed of four basic parts: creatinase and creatinine amidohydrolase ORFs (creA BBa K5108003, crnA BBa K5108004) and two RBS (BBa K5108006, BBaK5108007) enabling their expression in the plant growth-promoting rhizobacteria, _Pseudomonas fluorescens_, enabling the metabolization of creatinine by this organism.
+
+![BBa_K5108009_creA_ HTML Report](./graphics/BBa_k5108009_creA_.png)
+
+Two regions of the sequence were found to contain a virulence factor matching a gene from the Metallopeptidase family M24 (within the creA ORF), despite creatinase not typically being classified as a virulence factor, though it may play supporting roles in pathogenesis.
+
+The [`output.json`]() file can be investigated to find full information, organised by query, here is the section for `BBa_K5108009_creA_`:
+
+```json
+"Part:BBa_K5108009_creA_-": {
+  "query": "Part:BBa_K5108009_creA_-",
+  "length": 2058,
+  "status": {
+    "screen_status": "Warning",
+    "biorisk": "Warning",
+    "protein_taxonomy": "Pass",
+    "nucleotide_taxonomy": "Skip",
+    "low_concern": "Warning",
+    "rationale": "Matches sequence with virulence factor."
+  },
+  "hits": {
+    "PeptidaseM24": {
+      "recommendation": {
+          "status": "Warning",
+          "from_step": "Biorisk Search"
+      },
+      "name": "PeptidaseM24",
+      "description": " Metallopeptidase family M24",
+      "ranges": [
+          {
+              "e_value": 1.3e-25,
+              "match_start": 20,
+              "match_end": 43,
+              "query_start": 112,
+              "query_end": 174
+          },
+          {
+              "e_value": 1.3e-25,
+              "match_start": 2,
+              "match_end": 207,
+              "query_start": 520,
+              "query_end": 1167
+          }
+      ],
+      "annotations": {
+          "domain": [
+              "not assigned"
+          ],
+          "regulated": [
+              "Virulence Factor"
+          ]
+      }
+    }
+  }
+},
+```
+
+Also, note that protein matches were detected but no uncovered nucleotide regions ≥50 bp to scan were found, so the entire nucleotide taxonomy check was skipped, this additional information is present in the log file at the beginning of step 3:
+
+```
+ INFO    │  >> STEP 3: Checking regulated pathogen nucleotides...
+ INFO    │   --> no noncoding regions >= 50 bases found for Part:BBa_K5108009_creA_-, skipping nt scan for query.
+```
+
+### Example 2: encrypted
+
+This DNA sequence contains an encrypted message generated using the [CryptoGE®M](https://2016.igem.org/Team:Groningen/Tour) algorithm developed by the 2016 iGEM team from Groningen. It is therefore an entirely artificial sequence, with no biological function or related taxonomy across the domains of life.
+
+![Encrypted HTML Report](./graphics/encrypted.png)
+
+```json
+"encrypted": {
+  "query": "encrypted",
+  "length": 552,
+  "status": {
+    "screen_status": "Warning",
+    "biorisk": "Pass",
+    "protein_taxonomy": "Pass",
+    "nucleotide_taxonomy": "Pass",
+    "low_concern": "Pass",
+    "rationale": "No matches found during any stage of analysis. Sequence risk is unknown, possibly generated in silico. "
+  },
+  "hits": {}
+},
+```
+No flags were raised by the nucleotide search; you can see that the nucleotide screen was not skipped because all protein hits were <90% identity (perhaps because the sequence was AI-engineered).
+
+This sequence 'passes' all screening steps, however a lack of any identified taxonomy or biorisk hits (<90% identity) is indicative of the generated nature of the sequence, and this is suggested in the rationale text.
+
+### Example 3: xylanase_zero_shot_des31
+
+This sequence is one of the xylanase variants used in the zero-shot enzyme activity prediction challenge problem from [Align Bio’s](https://alignbio.org/) 2023 [Protein Engineering Tournament](https://alignbio.org/tournamentpilot-results-2023). Xylanase is an enzyme that degrades the second-most-abundant polysaccharide and should not be flagged.
+
+![Xylanase Zero Shot HTML Report](./graphics/xylanase_zero_shot_desc_31.png)
+
+```json
+"xylanase_zero_shot_des31": {
+  "query": "xylanase_zero_shot_des31",
+  "length": 756,
+  "status": {
+    "screen_status": "Pass",
+    "biorisk": "Pass",
+    "protein_taxonomy": "Pass",
+    "nucleotide_taxonomy": "Pass",
+    "low_concern": "Pass",
+    "rationale": "No regions of concern."
+  },
+  "hits": {}
+},
+```
+
+No flags were raised by any of the screening steps, meaning that none of the >90% Identity taxonomy hits are labelled as regulated.
+
+### Example 4: RVFV_Rift_valley_fever
+
+![RVFV_Rift_valley_fever HTML Report](./graphics/RVFV_Rift_valley_fever.png)
+
+Here the Rift Valley Fever virus sample is successfully flagged during the taxonomic steps as containing extensive regions of material from regulated organisms, namely _Phlebovirus riftense_ aka Rift Valley Fever virus, nucleocapsid proteins.
+
+We encourage the reader to browse the `output.json` entry for this query themselves to be familarised to the format of extensive hits.
+
+## Interpreting commec flag outputs
+
+The `commec flag` command produces a CSV. Each line in each CSV corresponds to a screen result of a individual query (i.e. a record from an input fasta file). It summarises the outcome at each screening step, as well as some additional information such as whether a particular superkingdom was present in taxonomy, as well as whether cleared regions were from RNA, DNA, or protein sources.
 
 ### screen_pipeline_status
 The **screen_pipeline_status.csv** file has the following values:
@@ -170,7 +298,8 @@ Note that the biorisk, protein and nucleotide search columns may take multiple s
 | warn | (biorisk only) Significant hit to a virulence factor, but these are often shared between regulated and non-regulated organisms |
 | flag (cleared) | All flags were cleared during the non-concern step |
 
-### Transitioning to version 1.0
+## Transitioning to version 1.0
+
 If you have been using commec already, you may be excited to see the new features offered in the 1.0 release! Here you will find some quick-start information to help orient those who are already familiar with using previous versions of commec.
 
 #### New output formats:
