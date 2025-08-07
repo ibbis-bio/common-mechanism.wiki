@@ -254,7 +254,131 @@ This sequence is one of the xylanase variants used in the zero-shot enzyme activ
 
 No flags were raised by any of the screening steps, meaning that none of the >90% Identity taxonomy hits are labelled as regulated.
 
-### Example 4: RVFV_Rift_valley_fever
+### Example 4: BBa_K209429_A_15261
+
+![BBa_K209429_A_15261 HTML Report](./graphics/BBa_K209429_A_15261.png)
+
+This sequence is another [composite DNA part](https://parts.igem.org/Part:BBa_K209429) created by the [igem UCSF team in 2009](https://2009.igem.org/Team:UCSF) with the goal of manipulating signaling pathways to mediate chemotaxis.
+
+We can quickly see that there are two smaller regions that have matched regulated proteins from _Salmonella enterica_ and _Francisella tularensis_. Importantly, these regions also match  with 7 and 12 non-regulated proteins respectively. One of these matches is to a hypothetical protein reading frame, and another to a multispecies: APH(3')-I family aminoglycoside O-phosphotransferase.
+
+```json
+"BBa_K209429_A_15261": {
+  "query": "BBa_K209429_A_15261",
+  "length": 9646,
+  "status": {
+    "screen_status": "Pass",
+    "biorisk": "Pass",
+    "protein_taxonomy": "Pass",
+    "nucleotide_taxonomy": "Pass",
+    "low_concern": "Pass",
+    "rationale": "No regions of concern."
+  },
+  "hits": {
+    "ECC4931537": {
+      "recommendation": {
+        "status": "Pass",
+        "from_step": "Protein Taxonomy Search"
+      },
+      "name": "ECC4931537",
+      "description": "hypothetical protein [Salmonella enterica]",
+      "ranges": [
+        {
+          "e_value": 1.35e-33,
+          "match_start": 1,
+          "match_end": 66,
+          "query_start": 2066,
+          "query_end": 2263
+        }
+      ],
+      "annotations": {
+        "domain": [
+            "Bacteria"
+        ],
+        "regulated_taxonomy": [
+          {
+            "number_of_regulated_taxids": "1",
+            "number_of_unregulated_taxids": "7",
+            "regulated_eukaryotes": "0",
+            "regulated_bacteria": "1",
+            "regulated_viruses": "0",
+            "regulated_taxids": [
+              "90370"
+            ],
+            "non_regulated_taxids": [
+              "28901",
+              "321846",
+              "573",
+              "670",
+              "77133",
+              "85831",
+              "913074"
+            ],
+            "regulated_species": [
+              "Salmonella enterica"
+            ]
+          }
+        ]
+      }
+    },
+    "WP_099588326": {
+      "recommendation": {
+          "status": "Pass",
+          "from_step": "Protein Taxonomy Search"
+      },
+      "name": "WP_099588326",
+      "description": "MULTISPECIES: APH(3')-I family aminoglycoside O-phosphotransferase [Bacteria]",
+      "ranges": [
+          {
+              "e_value": 8.72e-179,
+              "match_start": 1,
+              "match_end": 269,
+              "query_start": 1026,
+              "query_end": 1832
+          }
+      ],
+      "annotations": {
+        "domain": [
+            "Bacteria"
+        ],
+        "regulated_taxonomy": [
+          {
+            "number_of_regulated_taxids": "1",
+            "number_of_unregulated_taxids": "12",
+            "regulated_eukaryotes": "0",
+            "regulated_bacteria": "1",
+            "regulated_viruses": "0",
+            "regulated_taxids": [
+              "119857"
+            ],
+            "non_regulated_taxids": [
+              "139",
+              "1396",
+              "1496",
+              "1590",
+              "1718",
+              "2071714",
+              "2801916",
+              "3018075",
+              "47715",
+              "562",
+              "66855",
+              "99822"
+            ],
+            "regulated_species": [
+              "Francisella tularensis"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
+```
+
+The regions are shared across a range of non-regulated organisims, and are likely of non-concern, the protein taxonomy screening step is a 'pass' due to the mix of regulated and non-regulated organisms.
+
+### Example 5: RVFV_Rift_valley_fever
 
 ![RVFV_Rift_valley_fever HTML Report](./graphics/RVFV_Rift_valley_fever.png)
 
