@@ -139,6 +139,8 @@ We have included a number of example files, which illustrate different possible 
 
 We can interrogate the outcome of commec screen for each example through its entries in the [`_summary.html`](https://github.com/ibbis-bio/common-mechanism/blob/main/example_data/commec-examples_summary.html) graphical report, as well the [`output.json`](https://github.com/ibbis-bio/common-mechanism/blob/main/example_data/commec-examples.output.json) data file.
 
+### Example output directory structure
+
 The output file structure of commec screen, here using `-o /output/` and `example.fasta` creates the following directory structure:
 
 ```python # We use python here so the comments are highlighted.
