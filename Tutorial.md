@@ -137,7 +137,31 @@ and `regulated_nt` will be set to _/mnt/cloud-user/data/commec-dbs/nt_blast/nt_ 
 ## Interpreting commec screen results
 We have included a number of example files, which illustrate different possible screening outcomes. Note these examples have been run as a single multi-query i.e. with all sequences as individual entries in a single `.fasta` file as input to `commec screen`, with the outputs found inside the commec install directory in the [`example_data/`](https://github.com/ibbis-bio/common-mechanism/tree/main/example_data) folder.
 
-We can interrogate the outcome of commec screen for each example through its entries in the [`_summary.html`]() graphical report, as well the [`output.json`]() data file.
+We can interrogate the outcome of commec screen for each example through its entries in the [`_summary.html`](https://github.com/ibbis-bio/common-mechanism/blob/main/example_data/commec-examples_summary.html) graphical report, as well the [`output.json`](https://github.com/ibbis-bio/common-mechanism/blob/main/example_data/commec-examples.output.json) data file.
+
+The output file structure of commec screen, here using `-o /output/` and `example.fasta` creates the following directory structure:
+
+```python # We use python here so the comments are highlighted.
+output/                               # Parent directory
+├── example_input/                    # Inputs to each screen step.
+│   ├── example.cleaned.fasta         # a copy of the input fasta
+│   ├── example.noncoding.fasta       # identified non-coding regions for step 3
+│   ├── example.faa                   # 6-frame translations
+│   └── example_config.yaml           # A copy of the .yaml used.
+│
+├── example_output/                   # Raw output data directory
+│   ├── example.biorisk.hmmscan       # Raw Biorisk output, Step 1
+│   ├── example.nr.blastx             # Raw Protein Taxonomy output
+│   ├── example.nt.blastn             # Raw Nucleotide Taxonomy output
+│   ├── example.lowconcern.blastn     # Raw Low concern dna output
+│   ├── example.lowconcern.cmscan     # Raw low concern rna output
+│   └── example.lowconcern.hmmscan    # Raw low concern protein output
+│
+├── example.output.json               # output .json summary file.
+├── example_summary.html              # graphical summary .html file
+└── example.screen.log                # text log for commec screen
+```
+
 
 ### Example 1: BBa_K5108009_creA_
 
