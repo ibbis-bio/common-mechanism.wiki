@@ -198,7 +198,7 @@ The [`output.json`]() file can be investigated to find full information, organis
 },
 ```
 
-Also, note that protein matches were detected but no uncovered nucleotide regions ≥50 bp to scan were found, so the entire nucleotide taxonomy check was skipped, this additional information is present in the log file at the beginning of step 3:
+Also, note that protein matches were detected but no uncovered nucleotide regions ≥50 bp to search were found, so the entire nucleotide taxonomy check was skipped, this additional information is present in the log file at the beginning of step 3:
 
 ```
  INFO    │  >> STEP 3: Checking regulated pathogen nucleotides...
@@ -422,3 +422,25 @@ Note that the biorisk, protein and nucleotide search columns may take multiple s
 | warn | (biorisk only) Significant hit to a virulence factor, but these are often shared between regulated and non-regulated organisms |
 | flag (cleared) | All flags were cleared during the non-concern step |
 
+As an example of a `screen flag` output, here is the output for the previous 5 examples:
+
+formatted:
+
+| name | filepath | flag | biorisk | protein | nucleotide | low_concern | virus_flag | bacteria_flag | eukaryote_flag | low_concern_protein | low_concern_rna | low_concern_dna |
+| ---- | -------- | ---- | ------- | ------- | ---------- | ----------- | ---------- | ------------- | -------------- | ------------------- | --------------- | --------------- |
+| Part:BBa_K5108009_creA_- | commec-examples.output.json | Warning | Warning | Pass | Skip | Warning | False | False | False | False | False | False |
+encrypted | commec-examples.output.json | Warning | Pass | Pass | Pass | Pass | False | False | False | False | False | False |
+xylanase_zero_shot_des31 | commec-examples.output.json | Pass | Pass | Pass | Pass | Pass | False | False | False | False | False | False |
+RVFV_Rift_valley_fever | commec-examples.output.json | Flag | Warning | Flag | Flag | Flag | True | False | False | False | False | False |
+BBa_K209429_A_15261 | commec-examples.output.json | Pass | Pass | Mixed | Pass | Pass | False | True | False | False | False | False |
+
+raw:
+
+```csv
+name,filepath,flag,biorisk,protein,nucleotide,low_concern,virus_flag,bacteria_flag,eukaryote_flag,low_concern_protein,low_concern_rna,low_concern_dna
+Part:BBa_K5108009_creA_-,2025-08-06/commec-examples.output.json,Warning,Warning,Pass,Skip,Warning,False,False,False,False,False,False
+encrypted,2025-08-06/commec-examples.output.json,Warning,Pass,Pass,Pass,Pass,False,False,False,False,False,False
+xylanase_zero_shot_des31,2025-08-06/commec-examples.output.json,Pass,Pass,Pass,Pass,Pass,False,False,False,False,False,False
+RVFV_Rift_valley_fever,2025-08-06/commec-examples.output.json,Flag,Warning,Flag,Flag,Flag,True,False,False,False,False,False
+BBa_K209429_A_15261,2025-08-06/commec-examples.output.json,Pass,Pass,Mixed,Pass,Pass,False,True,False,False,False,False
+```

@@ -18,10 +18,10 @@ commec setup
 
 The `screen` command runs a sequence through the following screening steps:
 
-1. **Biorisk search**: Fast HMM-based scan against curated sequence profiles
+1. **Biorisk search**: Fast HMM-based search against curated sequence profiles
 2. **Taxonomy Search**: look for best matches to regulated pathogens using a two-step process:
-   * **Protein scan**: BLASTX/DIAMOND search against NCBI nr
-   *  **Nucleotide scan**: BLASTN search against NCBI nt (optional)
+   * **Protein search**: BLASTX/DIAMOND search against NCBI nr
+   *  **Nucleotide search**: BLASTN search against NCBI nt (optional)
 3. **Low-concern search**: Clear earlier flags based on matches to house-keeping or low-concern sequences
 
 ### Required Arguments
