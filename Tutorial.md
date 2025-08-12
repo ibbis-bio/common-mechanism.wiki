@@ -1,7 +1,12 @@
 This tutorial will guide you through your first DNA sequence screening using commec. We'll start with lightweight screening using `--skip-tx` and then explore more advanced features.
 
+1. [Quickstart with skip taxonomy](#quickstart-with-skip-taxonomy)
+2. [Using YAML to configure commec screen](#using-yaml-to-configure-commec-screen)
+3. [Interpreting commec screen results](#interpreting-commec-screen-results)
+4. [Interpreting commec flag outputs](#interpreting-commec-flag-outputs)
+
 ## Quickstart with skip taxonomy
-For most users, this is the fastest way to get started:
+For most users, this is the fastest way to get started and ensure the package has installed correctly:
 
 ```bash
 # Download core databases using commec setup (~2GB)
