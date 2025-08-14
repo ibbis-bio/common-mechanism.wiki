@@ -4,9 +4,13 @@
 	<img align="left" alt="commec logo" style="max-width: 250px;" src="https://ibbis.bio/wp-content/uploads/2025/06/COMMEC_Logo_Horiz_Color_IBBIS_onWhite.png">
 </picture>
 
-`commec` is a free, open-source tool for DNA sequence screening that identifies sequences of concern and regulated pathogens. It is run by the [International Biosecurity and Biosafety Initiative for Science](https://ibbis.bio/) under the [Common Mechanism](https://ibbis.bio/common-mechanism/) project.
+The `commec` package is a free, open-source tool for DNA sequence screening that is part of the [Common Mechanism for DNA Synthesis screening](https://ibbis.bio/common-mechanism/).
+
+More information about the Common Mechanism project is available on the [International Biosecurity and Biosafety Initiative for Science](https://ibbis.bio/) websitte, including in the [Common Mechanism FAQ](https://ibbis.bio/our-work/common-mechanism/faq/).
 
 ## Getting Started
+This [GitHub Wiki](https://github.com/ibbis-screening/common-mechanism/wiki) has documentation for the [package](https://github.com/ibbis-bio/common-mechanism/), including information about installing `commec` and interpreting screening results.
+
 1. [Install Guide](https://github.com/DNA-Screening/CommonMechanism/wiki/install) - quickstart, set up commec and required databases
 2. [Tutorial](https://github.com/DNA-Screening/CommonMechanism/wiki/tutorial) - Step-by-step guide to your first screening run
 3. [Command Line Usage](https://github.com/DNA-Screening/CommonMechanism/wiki/Command-Line-Usage) - Detailed reference for all commands
@@ -19,20 +23,17 @@
 * Flag regulated pathogens, including those listed on the Australia Group Common Control List and
   a variety of national control lists, including those from India, China, and South Africa.
 
-The tool provides four subcommands:
-
-1. `screen`: Run Common Mechanism screening on an input FASTA file.
-2. `flag`: Parse all .screen, or .json files in a directory and create CSVs of flags raised.
-3. `split`: Split a multi-record FASTA file into individual files, one for each record.
-4. `setup`: Download core databases needed for commec screening.
-
-The `commec screen` command runs a sequence through the following screening steps:
+The `commec screen` command runs an input FASTA through the following screening steps:
 
 1. **Biorisk search**: Fast HMM-based search against curated sequence profiles
 2. **Taxonomy Search**: look for best matches to regulated pathogens using a two-step process:
    * **Protein search**: BLASTX/DIAMOND search against NCBI nr
-   *  **Nucleotide search**: BLASTN search against NCBI nt (optional)
-3. **Low concern search**: Clear earlier flags based on matches to house-keeping or sequences of low concern
+   *  **Nucleotide search**: BLASTN search against NCBI core_nt
+3. **Low concern search**: Clear earlier flags based on matches to common or conserved sequences
+
+![Flowchart showing decision-making by the common mechanism flag module.](https://ibbis.bio/wp-content/uploads/2025/08/commec-screening-flow-v1.jpg "Decision Flow")
+
+Information about the databases supporting screening can be found in the [commec-databases](https://github.com/ibbis-bio/commec-databases/) repostiory.
 
 ## Installation
 

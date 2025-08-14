@@ -140,7 +140,10 @@ base_paths:
 and `regulated_nt` will be set to _/mnt/cloud-user/data/commec-dbs/nt_blast/nt_ (the default `path`, using the user-specified `default` base_path).
 
 ## Interpreting commec screen results
-We have included a number of example files, which illustrate different possible screening outcomes. Note these examples have been run as a single multi-query i.e. with all sequences as individual entries in a single `.fasta` file as input to `commec screen`, with the outputs found inside the commec install directory in the [`example_data/`](https://github.com/ibbis-bio/common-mechanism/tree/main/example_data) folder.
+
+The common mechanism repository includes a directory of [`example_data/`](https://github.com/ibbis-bio/common-mechanism/tree/main/example_data).
+
+The examples include queries that illustrate different possible screening outcomes, and the directory contains the results of results of running `commec screen` on the mutli-query `.fasta` containing the examples. 
 
 We can interrogate the outcome of commec screen for each example through its entries in the [`_summary.html`](https://github.com/ibbis-bio/common-mechanism/blob/main/example_data/commec-examples_summary.html) graphical report, as well the [`output.json`](https://github.com/ibbis-bio/common-mechanism/blob/main/example_data/commec-examples.output.json) data file.
 
