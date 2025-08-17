@@ -27,7 +27,7 @@ the `commec flag` command now parses the new `.output.json` files, instead of th
 
 ## v0 Command Line Usage
 
-You will find the current [Command Line Usage][https://github.com/DNA-Screening/CommonMechanism/wiki/Command-Line-Usage] on another page.
+You will find the current [Command Line Usage](https://github.com/DNA-Screening/CommonMechanism/wiki/Command-Line-Usage) on another page.
 
 ### screen arguments
 
