@@ -6,7 +6,7 @@
 
 The `commec` package is a free, open-source tool for DNA sequence screening that is part of the [Common Mechanism for DNA Synthesis screening](https://ibbis.bio/common-mechanism/).
 
-More information about the Common Mechanism project is available on the [International Biosecurity and Biosafety Initiative for Science](https://ibbis.bio/) websitte, including in the [Common Mechanism FAQ](https://ibbis.bio/our-work/common-mechanism/faq/).
+More information about the Common Mechanism project is available on the [International Biosecurity and Biosafety Initiative for Science](https://ibbis.bio/) website, including in the [Common Mechanism FAQ](https://ibbis.bio/our-work/common-mechanism/faq/).
 
 ## Getting Started
 This [GitHub Wiki](https://github.com/ibbis-screening/common-mechanism/wiki) has documentation for the [package](https://github.com/ibbis-bio/common-mechanism/), including information about installing `commec` and interpreting screening results.
