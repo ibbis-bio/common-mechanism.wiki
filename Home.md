@@ -6,46 +6,52 @@
 
 > **commec v2.0** — for the previous release, see the [v1.0 Documentation Archive](v1.0-Documentation-Archive) and [Transitioning to v2.0](Transitioning-to-v2.0).
 
-The `commec` package is a free, open-source tool for DNA sequence screening that is part of the [Common Mechanism for DNA Synthesis screening](https://ibbis.bio/common-mechanism/).
+The `commec` package is a free, open-source, globally available tool for DNA sequence screening that is part of the [Common Mechanism for DNA Synthesis screening](https://ibbis.bio/common-mechanism/).
 
-More information about the Common Mechanism project is available on the [International Biosecurity and Biosafety Initiative for Science](https://ibbis.bio/) website, including in the [Common Mechanism FAQ](https://ibbis.bio/our-work/common-mechanism/faq/).
+More information about the Common Mechanism project is available on [commec.ibbis.bio](https://commec.ibbis.bio/) and the [IBBIS project page](https://ibbis.bio/common-mechanism/), including the [Common Mechanism FAQ](https://ibbis.bio/our-work/common-mechanism/faq/).
+
+The `commec` package offers several sub-commands through the `commec` entrypoint:
+
+| Command | Description |
+| ------- | ----------- |
+| `setup`  | Download or update the reference databases required for screening |
+| `screen` | Run Common Mechanism screening on an input FASTA |
+| `flag`   | Parse `.screen` or `.json` files in a directory and create CSVs of flags raised |
+| `list`   | Display information on available annotated control lists |
 
 ## Getting Started
-This [GitHub Wiki](https://github.com/ibbis-screening/common-mechanism/wiki) has documentation for the [package](https://github.com/ibbis-bio/common-mechanism/), including information about installing `commec` and interpreting screening results.
 
-1. [Install Guide](https://github.com/DNA-Screening/CommonMechanism/wiki/install) - quickstart, set up commec and required databases
-2. [Tutorial](https://github.com/DNA-Screening/CommonMechanism/wiki/tutorial) - Step-by-step guide to your first screening run
-3. [Command Line Usage](https://github.com/DNA-Screening/CommonMechanism/wiki/Command-Line-Usage) - Detailed reference for all commands
+This GitHub Wiki has documentation for the [`commec` package](https://github.com/ibbis-bio/common-mechanism/), including how to install it and interpret screening results.
 
-## Features
-`commec` is designed to:
+1. [Install Guide](Install) — set up `commec` and download the reference databases
+2. [Tutorial](Tutorial) — a step-by-step guide to your first screening run
+3. [Command Line Usage](Command-Line-Usage) — detailed reference for all commands
 
-* Screen sequences down to 50 base pairs in length.
-* Sensitively identify sequences of concern known to contribute to pathogenicity
-* Flag regulated pathogens, including those listed on the Australia Group Common Control List and
-  a variety of national control lists, including those from India, China, and South Africa.
+New to v2.0 from an earlier release? See [Transitioning to v2.0](Transitioning-to-v2.0).
+
+## How screening works
 
 The `commec screen` command runs an input FASTA through the following screening steps:
 
 1. **Biorisk search**: Fast HMM-based search against curated sequence profiles
-2. **Taxonomy Search**: look for best matches to regulated pathogens using a two-step process:
-   * **Protein search**: BLASTX/DIAMOND search against NCBI nr
-   *  **Nucleotide search**: BLASTN search against NCBI core_nt
+2. **Best Match / Taxonomy search**: look for best matches to regulated pathogens using a two-step process:
+   * **Protein search**: BLASTX search against custom-filtered UniRef clusters
+   * **Nucleotide search**: BLASTN search against curated viral reference genomes
 3. **Low concern search**: Clear earlier flags based on matches to common or conserved sequences
 
-![Flowchart showing decision-making by the common mechanism flag module.](https://ibbis.bio/wp-content/uploads/2025/08/commec-screening-flow-v1.jpg "Decision Flow")
+![Flowchart of the commec screening steps, from input FASTA through the biorisk, best match / taxonomy, and low-concern screening to a Warning, Flag, or Clear outcome.](https://raw.githubusercontent.com/ibbis-bio/common-mechanism/main/docs/images/common-mechanism-screening-flow-v2.jpg "Commec screening decision flow")
 
-Information about the databases supporting screening can be found in the [commec-databases](https://github.com/ibbis-bio/commec-databases/) repostiory.
+`commec` flags regulated pathogens and sequences of concern using annotated **control lists**, including the Australia Group Common Control List and national export-control lists (Brazil, China, the EU, India, and Russia). You can tailor results to a particular jurisdiction with `commec screen --regions`, and inspect the available lists with [`commec list`](Command-Line-Usage#list).
 
 ## Installation
 
-See [Install Guide](Install) for more details.
+See the [Install Guide](Install) for full details.
 
-A lightweight version of commec, using only the biorisk search to identify certain sequences of concern, can be run in seconds on a laptop using under 1 Gb of curated databases. **This can be used to add resilience to existing screening pipelines, but does not meet full regulatory compliance**.
+A lightweight version of `commec`, using only the biorisk search (`--skip-tx`) to identify certain sequences of concern, can be run in seconds on a laptop. Comprehensive screening of all regulated pathogens adds the best-match / taxonomy search; in v2.0 the complete reference database set is roughly **7 GB to download (~38 GB on disk)** and runs comfortably on a laptop.
 
-Comprehensive screening of all regulated pathogens requires the taxonomy search, and is expected to be run in a high-performance bioinformatics computing environment, requiring 275-650 Gb of reference databases and at least 20 Gb of RAM.
+> **Note:** the lightweight `--skip-tx` mode can add resilience to existing screening pipelines, but does not meet full regulatory compliance. Comprehensive screening requires the full best-match / taxonomy search.
 
 ## Support
 For any questions or issues:
 * Email: [screening@ibbis.bio](mailto:screening@ibbis.bio)
-* Open an issue: [GitHub Issues](https://github.com/ibbis-screening/common-mechanism/issues)
+* Open an issue: [GitHub Issues](https://github.com/ibbis-bio/common-mechanism/issues)
