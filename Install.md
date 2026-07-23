@@ -156,16 +156,11 @@ You can run `commec setup` to interactively download the databases you need.
 After installation, your database directory should look like this:
 ```
 [databases_path]/
-<<<<<<< HEAD
 ├── biorisk/	(~350 MB)
 ├── low_concern/   (~1.2 GB)
-=======
-├── low concern_db/	(~350 MB)
-├── biorisk_db/   (~1.2 GB)
->>>>>>> e62711c (Updated some remnant benign wordings to low concern.)
 ├── nr_dmnd/  	(~276 GB - optional)
 ├── nr_blast/ 	(~375 GB - optional)
-├── nt_blast/ 	(~280 GB - optional)
+├── nt_blast/ 	(~230 GB - optional)
 └── taxonomy/ 	(~450 MB - optional)
 ```
 
@@ -201,7 +196,9 @@ tar -zxvf taxdump.tar.gz
 cp names.dmp nodes.dmp delnodes.dmp merged.dmp [databases_path]/taxonomy
 ```
 
-#### NCBI nt: required except if `--skip-nt` (\~280 Gb)
+#### NCBI core_nt: required except if `--skip-nt` (\~230 Gb)
+
+We recommend using NCBI's `core_nt` for the nucleotide BLAST step. It is smaller and faster than the full `nt` database while retaining the sensitivity required for commec screen, and it is what commec `screen` uses by default.
 
 BLAST database files are available through the [NCBI BLAST FTP](https://ftp.ncbi.nlm.nih.gov/blast/db/) site, but since your \`commec\` conda environment should contain the `blast+` command-line tools, we recommend installing using the following commands:
 
@@ -210,8 +207,6 @@ mkdir [databases_path]/blast_nt
 cd [databases_path]/blast_nt
 update_blastdb.pl --passive --decompress core_nt
 ```
-
-commec `screen` uses core_nt by default.
 
 #### DIAMOND-formatted nr: only required if `--protein-search-tool 'diamond'` (\~276 Gb)
 
