@@ -4,6 +4,8 @@
 	<img align="left" alt="commec logo" style="max-width: 250px;" src="https://ibbis.bio/wp-content/uploads/2025/06/COMMEC_Logo_Horiz_Color_IBBIS_onWhite.png">
 </picture>
 
+> **commec v2.0** — for the previous release, see the [v1.0 Documentation Archive](v1.0-Documentation-Archive) and [Transitioning to v2.0](Transitioning-to-v2.0).
+
 The `commec` package is a free, open-source tool for DNA sequence screening that is part of the [Common Mechanism for DNA Synthesis screening](https://ibbis.bio/common-mechanism/).
 
 More information about the Common Mechanism project is available on the [International Biosecurity and Biosafety Initiative for Science](https://ibbis.bio/) website, including in the [Common Mechanism FAQ](https://ibbis.bio/our-work/common-mechanism/faq/).
