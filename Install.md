@@ -13,7 +13,7 @@ conda config --set channel_priority strict
 conda create -n commec-env commec
 conda activate commec-env
 
-# Download the reference databases (~7 GB download, ~38 GB on disk).
+# Download the reference databases (~8 GB download, ~40 GB on disk).
 # This also writes a ready-to-use config.yaml into the database directory.
 commec setup -d ~/commec-dbs/
 ```
@@ -21,28 +21,28 @@ commec setup -d ~/commec-dbs/
 `commec setup` writes a `config.yaml` into your database directory with the correct paths already filled in. You can screen an input FASTA of your choice with:
 
 ```bash
-commec screen -y ~/commec-dbs/config.yaml input.fasta
+commec screen -y ~/commec-dbs/config.yaml --threads 4 input.fasta 
 ```
 
-To run a fast, lightweight check that skips the best-match / taxonomy search (using only the biorisk database), add `--skip-tx`:
+The best-match search is faster with more CPU threads. Set a default in your `config.yaml` (`threads: 4`) or pass `--threads 4` on the command line. To run a faster, lightweight install check that skips the best-match / taxonomy search, add `--skip-tx`:
 
 ```bash
-commec screen -y ~/commec-dbs/config.yaml --skip-tx input.fasta
+commec screen -y ~/commec-dbs/config.yaml --threads 4 --skip-tx input.fasta
 ```
 
-The best-match search is faster with more CPU threads. Set a default in your `config.yaml` (`threads: 4`) or pass `--threads 4` on the command line.
-
 ## System Requirements
-- **Operating system**: `commec` is tested on Linux; it can also be run on Windows or macOS through a Docker biocontainer (see below).
-- **Software**: Python >=3.10 (and <3.14) and Conda (we recommend either [Miniconda](https://docs.conda.io/en/latest/miniconda.html) or [Miniforge](https://github.com/conda-forge/miniforge)).
-- **Disk space**: the full v2.0 reference database set is ~7 GB to download and ~38 GB once extracted. Additional space is required to store the output of runs. (The lightweight `--skip-tx` mode uses only a small subset of the databases.)
-- **Memory / CPU**: `commec` v2.0 runs comfortably on a modern laptop. The best-match / taxonomy search benefits from multiple CPU threads (`threads: 4` is a good starting point).
+The package should run comfortably on a modern laptop, and has also been tested on SLURM-based compute clusters.
 
-> **Maintainer note:** the previous "~275–650 GB / 100 GB RAM / HPC environment" requirements applied to the v1 NCBI `nr`/`nt` databases and no longer apply — v2.0 uses much smaller curated databases. Add a specific RAM figure here if you have measured one.
+- **Operating system**: `commec` is tested on Linux; it can also be run on Windows or macOS through a Docker biocontainer (see below).
+- **Disk space**: a SSD (solid state drive) with at least 50Gb free. The full v2.0 reference database set is ~7 GB to download and ~40 GB once extracted. Additional space is required to store the output of runs.
+* **CPU Threads**: we recommend at least 16 threads to adequately parallelize screening runs, though Commec runs with fewer.
+* **Memory**: we recommend 16 GB RAM; `commec` requires less memory currently, but 16 GB keeps you future-proof as the software and databases change.
+- **Software**: Python >=3.10 and Conda (we recommend either [Miniconda](https://docs.conda.io/en/latest/miniconda.html) or [Miniforge](https://github.com/conda-forge/miniforge)).
+
 
 ## Installing the `commec` package
 
-The `commec` package has both Python and command-line dependencies, as the pipeline makes use of bioinformatics tools such as `BLAST`, `hmmer`, and `infernal`.
+The `commec` package has both Python and command-line dependencies, as the pipeline makes use of bioinformatics tools such as `BLAST` and `hmmer`.
 
 As such, we recommend creating a `conda` environment and installing the package into it. You will need to install conda, then make sure [your channels, including bioconda and conda-forge, are configured correctly](http://bioconda.github.io/).
 
@@ -92,8 +92,6 @@ Within the container you can then run, for example:
 ```bash
 commec screen -y /mnt/files/commec-dbs/config.yaml /mnt/files/sequence.fasta --skip-tx
 ```
-
-> **Maintainer note:** confirm and pin the exact v2.0 biocontainer tag once it is published on quay.io.
 
 ### Install from source
 
@@ -170,12 +168,6 @@ After installation, your database directory will look like this:
 ├── control_lists/
 └── config.yaml
 ```
-
-- **`biorisk/`** and **`low_concern/`** support the biorisk and low-concern searches. These (plus `control_lists/`) are all that is needed for a lightweight `--skip-tx` run.
-- **`best_match/`** holds the protein (BLASTX, custom-filtered UniRef clusters) and nucleotide (BLASTN, curated viral reference genomes) databases used by the best-match / taxonomy search.
-- **`control_lists/`** holds the annotated national and international control lists used to flag regulated pathogens (see [`commec list`](Command-Line-Usage#list)).
-
-> The NCBI `nr`, `nt`/`core_nt`, and taxonomy databases required by v1 are **no longer needed** — v2.0 replaces them with the curated best-match databases and control-list annotations.
 
 ## Next Steps
 
