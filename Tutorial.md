@@ -1,3 +1,5 @@
+> ⚠️ **This tutorial has not yet been updated for commec v2.0 and may be out of date.** Some commands, outputs, and screenshots below still reflect v1.0. The [Home](Home), [Install](Install), and [Command Line Usage](Command-Line-Usage) pages are current for v2.0 — see [Transitioning to v2.0](Transitioning-to-v2.0) for what changed. We expect to refresh this tutorial shortly.
+
 This tutorial will guide you through your first DNA sequence screening using commec. We'll start with lightweight screening using `--skip-tx` and then explore more advanced features.
 
 1. [Quickstart with skip taxonomy](#quickstart-with-skip-taxonomy)

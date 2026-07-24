@@ -1,3 +1,5 @@
+> ⚠️ **This page has not yet been fully updated for commec v2.0 and may be out of date.** Some database folder and file names below reflect the v1.0 layout; see the [Install](Install) guide for the current v2.0 database layout.
+
 You can easily extend the Common Mechanism to include your own databases. 
 
 ## Taxon IDs to flag
