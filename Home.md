@@ -22,7 +22,7 @@ This [GitHub Wiki](https://github.com/ibbis-screening/common-mechanism/wiki) has
 2. [Tutorial](Tutorial) - Step-by-step guide to your first screening run
 3. [Command Line Usage](Command-Line-Usage) - Detailed reference for all commands
 
-> **commec v2.0** — see [Transitioning to v2.0](Transitioning-to-v2.0) and documentation for the previous release in the [v1.0 Docs Archive](v1.0-Documentation-Archive)
+> **commec v2.0** — see [Transitioning to v2.0](Transitioning-to-v2.0) and documentation for the previous release in the [v1.0 Wiki Archive](v1.0-Wiki-Archive)
 
 ## How screening works
 

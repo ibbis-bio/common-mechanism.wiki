@@ -1,4 +1,4 @@
-This page guides you through the transition from `commec` v1.x to **version 2.0**. If you have been using v1, this is the quickest way to orient yourself to what has changed. For the full current documentation, see [Install](Install), [Tutorial](Tutorial), and [Command Line Usage](Command-Line-Usage). The v1.0 documentation remains available in the [v1.0 Documentation Archive](v1.0-Documentation-Archive).
+This page guides you through the transition from `commec` v1.x to **version 2.0**. If you have been using v1, this is the quickest way to orient yourself to what has changed. For the full current documentation, see [Install](Install), [Tutorial](Tutorial), and [Command Line Usage](Command-Line-Usage). The v1.0 documentation remains available in the [v1.0 Wiki Archive](v1.0-Wiki-Archive).
 
 ## Highlights
 

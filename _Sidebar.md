@@ -10,8 +10,7 @@
   * [Extending With Your Own Databases][extending]
 * Older versions
   * [Transitioning to v2.0][transition2]
-  * [Transitioning to v1.0][transition1]
-  * [v1.0 Documentation (archived)][archive]
+  * [v1.0 Wiki Archive][archive]
 
 [home]: https://github.com/ibbis-bio/common-mechanism/wiki
 [install]: https://github.com/ibbis-bio/common-mechanism/wiki/Install
@@ -22,5 +21,4 @@
 [screen]: https://github.com/ibbis-bio/common-mechanism/wiki/Tutorial#interpreting-commec-screen-results
 [flag]: https://github.com/ibbis-bio/common-mechanism/wiki/Tutorial#interpreting-commec-flag-outputs
 [transition2]: https://github.com/ibbis-bio/common-mechanism/wiki/Transitioning-to-v2.0
-[transition1]: https://github.com/ibbis-bio/common-mechanism/wiki/Transitioning-to-v1.0
-[archive]: https://github.com/ibbis-bio/common-mechanism/wiki/v1.0-Documentation-Archive
+[archive]: https://github.com/ibbis-bio/common-mechanism/wiki/v1.0-Wiki-Archive
