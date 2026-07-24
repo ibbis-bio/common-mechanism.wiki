@@ -26,6 +26,9 @@ The `screen` command runs a sequence through the following screening steps:
    * **Nucleotide search**: BLASTN search against curated viral reference genomes
 3. **Low-concern search**: Clear earlier flags based on matches to housekeeping or low-concern sequences
 
+![Flowchart of the commec screening steps, from input FASTA through the biorisk, best match / taxonomy, and low-concern screening to a Warning, Flag, or Clear outcome.](https://raw.githubusercontent.com/ibbis-bio/common-mechanism/main/docs/images/common-mechanism-screening-flow-v2.jpg "Commec screening decision flow")
+
+
 ### Required arguments
 
 You must provide a database location, either through the `-d` argument or a configuration YAML file (`-y`).
@@ -40,9 +43,9 @@ You must provide a database location, either through the `-d` argument or a conf
 
 | Argument  | Type | Description |
 | ------------- | ------------- | ------------- |
+| `-r REGIONS`, `--regions REGIONS` | Optional | Comma-separated list of ISO country codes or defined regions (i.e. EU, AG) to screen, e.g. `NZ,US,CH`. Defaults to all lists. |
 | `--skip-tx`  | Optional flag | Skip the best-match / taxonomy homology search. Only the biorisk database is used, to flag toxins and other sequences of concern. |
 | `--skip-nt`  | Optional flag | Skip the nucleotide search (regulated pathogens will only be identified from the biorisk database and protein hits) |
-| `-r REGIONS`, `--regions REGIONS` | Optional | **Comma-separated** list of countries or regions to add control-list context, e.g. `NZ,US,CH`. Defaults to all lists. |
 
 ### Parallelisation options
 
@@ -74,9 +77,6 @@ DIAMOND support was removed in v2.0; protein search always uses BLASTX. These fl
 See the Tutorial for [using YAML to configure your commec runs](Tutorial#using-yaml-to-configure-commec-screen) (recommended).
 
 ```bash
-# Lightweight biorisk-only screen (skip the taxonomy search)
-commec screen -y config.yaml --skip-tx input.fasta
-
 # Full screen using 8 threads
 commec screen -y config.yaml -t 8 input.fasta
 
@@ -84,9 +84,9 @@ commec screen -y config.yaml -t 8 input.fasta
 commec screen -y config.yaml --regions BR,EU input.fasta
 
 # Custom output location, skip the nucleotide search
-commec screen -y config.yaml -o results/my-screen --skip-nt input.fasta
+commec screen -y config.yaml -o ~/results/my-screen --skip-nt input.fasta
 
-# Provide the database directory directly instead of a config file
+# Provide the database directory directly instead of config YAML
 commec screen -d ~/commec-dbs input.fasta
 ```
 
@@ -103,6 +103,7 @@ The `flag` command parses the `.output.json` files produced by `screen` and prod
 
 ### Example
 ```bash
+# Create a flag summary for all outputs in the provided folder
 commec flag -r ~/commec-results/2025-04/ -o ./flags-2025-04
 ```
 See the Tutorial for [interpreting commec flag outputs](Tutorial#interpreting-commec-flag-outputs).
@@ -121,7 +122,11 @@ Downloads or updates the reference databases required for screening, retrieving 
 
 ### Example
 ```bash
+# Typical usage - install or update databases!
 commec setup -d ~/commec-dbs/
+
+# Restore set of databases in order to reproduce a previous commec screen run
+commec setup -d ~/commec-dbs-for-rerun/ -r ~/old_output.json
 ```
 
 ## list
@@ -133,7 +138,7 @@ The `list` command displays information about the annotated control lists used d
 | `-d DATABASE_DIR`, `--databases DATABASE_DIR` | Optional (unless `-y` specified) | Path to the parent directory containing the control-list databases (containing a `region_definitions.json`) |
 | `-y CONFIG_YAML`, `--config CONFIG_YAML` | Optional (unless `-d` specified) | Use the control-list configuration from a `commec screen` config YAML |
 | `-l`, `--list` | Optional flag | Print a summary of all imported control lists |
-| `-a ACC [ACC ...]`, `--accessions ACC [ACC ...]` | Optional | Display available control-list information for the given accessions |
+| `-a ACC [ACC ...]`, `--accessions ACC [ACC ...]` | Optional | Display available control-list information for the given accessions (i.e. NCBI taxonomy ids) |
 | `-r REGION [REGION ...]`, `--regions REGION [REGION ...]` | Optional | **Space-separated** list of countries or regions for context, e.g. `NZ US` (note: `screen`'s `--regions` is comma-separated) |
 | `-o OUTPUT_PREFIX`, `--output_prefix OUTPUT_PREFIX` | Optional | Save a summary of all ingested control-list information to files with this prefix |
 | `-v`, `--verbose` | Optional flag | Output additional debug logs |
@@ -142,4 +147,8 @@ The `list` command displays information about the annotated control lists used d
 ```bash
 # Summarise all control lists available in your databases
 commec list -l -y ~/commec-dbs/config.yaml
+
+
+# List all controls on the taxid accession 11676 (HIV)
+commec list -y ~/commec-dbs/config.yaml  --acc 11676
 ```
