@@ -4,7 +4,7 @@ This page guides you through the transition from `commec` v1.x to **version 2.0*
 
 - **Smaller databases and faster search**: `commec` now entirely uses custom databases, which can be downloaded from [databases.commec.io](https://databases.commec.io) using `commec setup`. No direct download of full NCBI databases.
 - **Region-specific flagging**: by supplying a `--regions` argument to `commec screen`, you can now adjust which national or multilateral control lists are used for flagging (for example, flagging only hits from Brazilian export controls or the UK screening guidance). HTML and JSON outputs also specify which control lists apply to each best match hit. Available lists can be viewed with `commec list`.
-* **Removed DIAMOND and `commec split`**: protein best match search now always uses BLASTX, and runs faster when multiple queries are searched in parallel.
+- **Removed DIAMOND and `commec split`**: protein best match search now always uses BLASTX, and runs faster when multiple queries are searched in parallel.
 - **Smaller changes**: Config YAML is validated more strictly, HTML report has been completely rebuilt, optimization of BLAST parameters
 
 ## New: region-specific flagging of control lists
