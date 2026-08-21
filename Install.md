@@ -44,7 +44,7 @@ The package should run comfortably on a modern laptop, and has also been tested 
 
 The `commec` package has both Python and command-line dependencies, as the pipeline makes use of bioinformatics tools such as `BLAST` and `hmmer`.
 
-As such, we recommend creating a `conda` environment and installing the package into it. You will need to install conda, then make sure [your channels, including bioconda and conda-forge, are configured correctly](http://bioconda.github.io/).
+As such, we recommend creating a `conda` environment and installing the package into it. You will need to install conda, then make sure [your channels, including bioconda and conda-forge, are configured correctly](https://bioconda.github.io/).
 
 ### Install from Bioconda (recommended)
 We recommend installing `commec` as a [bioconda package](https://anaconda.org/bioconda/commec/). First, follow the [bioconda setup instructions](https://bioconda.github.io/). Then run:
@@ -172,5 +172,6 @@ After installation, your database directory will look like this:
 ## Next Steps
 
 - Try the [Tutorial](Tutorial) for a guided walkthrough
+- Start the [Browser GUI](GUI) locally or on a trusted network
 - Review [Command Line Usage](Command-Line-Usage) for available options
 - Open a [GitHub Issue](https://github.com/ibbis-bio/common-mechanism/issues) if you encounter any difficulty

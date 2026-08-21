@@ -12,15 +12,17 @@ The package offers several sub-commands through the `commec` entrypoint:
     screen  Run Common Mechanism screening on an input FASTA.
     flag    Parse .screen or .json files in a directory and create CSVs of flags raised
     list    Display information on available annotated control lists
+    gui     Run the browser-based screening interface
 
 ## Getting Started
 
-This [GitHub Wiki](https://github.com/ibbis-screening/common-mechanism/wiki) has documentation for the [package](https://github.com/ibbis-bio/common-mechanism/), including including how to install `commec` and interpret screening results.
+This [GitHub Wiki](https://github.com/ibbis-bio/common-mechanism/wiki) has documentation for the [package](https://github.com/ibbis-bio/common-mechanism/), including including how to install `commec` and interpret screening results.
 
 
 1. [Install Guide](Install) - quickstart, set up commec and required databases
 2. [Tutorial](Tutorial) - Step-by-step guide to your first screening run
 3. [Command Line Usage](Command-Line-Usage) - Detailed reference for all commands
+4. [Browser GUI](GUI) - Run screens locally or from another trusted computer
 
 > **commec v2.0** — see [Transitioning to v2.0](Transitioning-to-v2.0) and documentation for the previous release in the [v1.0 Wiki Archive](v1.0-Wiki-Archive)
 
