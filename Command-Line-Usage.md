@@ -63,6 +63,13 @@ You must provide a database location, either through the `-d` argument or a conf
 | `-R`, `--resume`  | Optional flag | Re-use any pre-existing output for the run (cannot be used with `--force`) |
 | `-v`, `--verbose`  | Optional flag | Output verbose (i.e. DEBUG-level) logs |
 
+### YAML-only options
+Some configuration options are only available through a YAML config file, as [we decided](https://github.com/ibbis-bio/common-mechanism/pull/124#issuecomment-4815331249) that adding low-level configuration to the CLI would be a bit excessive. These options are:
+
+| Option  | Type | Description |
+| ------------- | ------------- | ------------- |
+| `blast_mt_mode` | Integer: 0, 1, 2 | Adjust multithreading mode for BLAST: mode `0` lets BLAST pick, which we [have found performs better on SSDs](https://github.com/ibbis-bio/common-mechanism/pull/124#issue-4737279526); mode `1` is `ThreadByQuery`, which BLAST claims is better for large query files and smaller databases, and we [have found performs better on slower hard drives](https://github.com/ibbis-bio/common-mechanism/pull/124#issuecomment-4804045994), mode `2` is `ThreadByDatabase`, we haven't tested this much, it's supposed to be optimized for large databases or a very small number of queries. |
+
 ### Deprecated options
 
 DIAMOND support was removed in v2.0; protein search always uses BLASTX. These flags are retained as no-ops for backwards compatibility and have no effect:
