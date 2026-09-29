@@ -28,6 +28,10 @@ The `screen` command runs a sequence through the following screening steps:
 
 ![Flowchart of the commec screening steps, from input FASTA through the biorisk, best match / taxonomy, and low-concern screening to a Warning, Flag, or Clear outcome.](https://raw.githubusercontent.com/ibbis-bio/common-mechanism/main/docs/images/common-mechanism-screening-flow-v2.jpg "Commec screening decision flow")
 
+Protein (amino acid) FASTA files can be screened directly using the `--protein` flag. Protein sequences are passed to hmmscan and BLASTP without 6-frame translation; nucleotide-only steps (BLASTN taxonomy and low-concern) are skipped.
+
+![Flowchart of the commec screening steps for protein input, showing that biorisk uses hmmscan, best match uses BLASTP, and nucleotide steps are skipped.](https://raw.githubusercontent.com/ibbis-bio/common-mechanism/main/docs/images/commec-protein-input-flow.png "Commec screening decision flow for protein input")
+
 
 ### Required arguments
 
@@ -44,6 +48,7 @@ You must provide a database location, either through the `-d` argument or a conf
 | Argument  | Type | Description |
 | ------------- | ------------- | ------------- |
 | `-r REGIONS`, `--regions REGIONS` | Optional | Comma-separated list of ISO country codes or defined regions (i.e. EU, AG) to screen, e.g. `NZ,US,CH`. Defaults to all lists. |
+| `--protein` | Optional flag | Treat all input sequences as amino acid (protein) sequences. Passes sequences directly to hmmscan and BLASTP, skipping 6-frame translation and nucleotide-only steps (BLASTN taxonomy and low-concern). |
 | `--skip-tx`  | Optional flag | Skip the best-match / taxonomy homology search. Only the biorisk database is used, to flag toxins and other sequences of concern. |
 | `--skip-nt`  | Optional flag | Skip the nucleotide search (regulated pathogens will only be identified from the biorisk database and protein hits) |
 

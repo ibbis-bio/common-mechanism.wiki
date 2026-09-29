@@ -38,6 +38,10 @@ The `commec screen` command runs an input FASTA through the following screening 
 
 ![Flowchart of the commec screening steps, from input FASTA through the biorisk, best match / taxonomy, and low-concern screening to a Warning, Flag, or Clear outcome.](https://raw.githubusercontent.com/ibbis-bio/common-mechanism/main/docs/images/common-mechanism-screening-flow-v2.jpg "Commec screening decision flow")
 
+Protein (amino acid) FASTA files can be screened directly using the `--protein` flag. Protein sequences are passed to hmmscan and BLASTP without 6-frame translation; nucleotide-only steps (BLASTN taxonomy and low-concern) are skipped. See [Command Line Usage](Command-Line-Usage#screen) for details.
+
+![Flowchart of the commec screening steps for protein input, showing that biorisk uses hmmscan, best match uses BLASTP, and nucleotide steps are skipped.](https://raw.githubusercontent.com/ibbis-bio/common-mechanism/main/docs/images/commec-protein-input-flow.png "Commec screening decision flow for protein input")
+
 
 In the best match / taxonomy search, `commec` flags regulated pathogens and sequences of concern using annotated **control lists**, which currently cover US and UK synthesis screening guidance and export controls from Brazil, China, the EU, India, the Australia Group, and Russia. You can tailor results to a particular jurisdiction with `commec screen --regions`, and inspect the available lists with [`commec list`](Command-Line-Usage#list).
 
